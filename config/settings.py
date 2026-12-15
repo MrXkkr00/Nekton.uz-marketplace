@@ -26,6 +26,8 @@ INSTALLED_APPS = [
     "core",
     "catalog",
     "importer",
+    "customers",
+    "orders",
 ]
 
 MIDDLEWARE = [
