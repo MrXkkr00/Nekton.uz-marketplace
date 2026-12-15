@@ -115,4 +115,9 @@ UNFOLD = {
     "SITE_HEADER": "Nekton.uz",
     "SITE_SYMBOL": "storefront",
     "SHOW_HISTORY": True,
+    "SITE_DROPDOWN": [
+        {"icon": "upload_file", "title": "Excel import / eksport", "link": "/admin/import/"},
+        {"icon": "bar_chart", "title": "Statistika", "link": "/admin/stats/"},
+        {"icon": "open_in_new", "title": "Saytni ochish", "link": "/"},
+    ],
 }
