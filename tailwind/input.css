@@ -33,3 +33,4 @@
 body { background: var(--bg2); color: var(--text); }
 .tg body, html.tg body { padding-bottom: env(safe-area-inset-bottom); }
 [x-cloak] { display: none !important; }
+html.tg .tg-hide { display: none !important; }
