@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<form method="post" class="flex flex-col gap-4 max-w-xl">
+  {% csrf_token %}
+  <p>Tanlangan mahsulotlar ({{ products|length }}):</p>
+  <ul class="list-disc pl-6">
+    {% for p in products %}<li>{{ p.name_uz }}</li>
+    <input type="hidden" name="{{ action_checkbox_name }}" value="{{ p.pk }}">{% endfor %}
+  </ul>
+  {{ form.as_p }}
+  <input type="hidden" name="action" value="add_to_category">
+  <input type="hidden" name="apply" value="1">
+  <div><button type="submit" class="bg-primary-600 text-white px-4 py-2 rounded">Qo'shish</button></div>
+</form>
+{% endblock %}
