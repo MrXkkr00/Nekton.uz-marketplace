@@ -64,30 +64,16 @@ def logout_customer(request) -> None:
 
 
 def claim_phone(customer: Customer, raw_phone: str) -> str:
-    """Set the customer's phone. A phone-only customer with that number is merged into this one.
+    """Set the customer's phone.
 
-    Raises ValueError for an invalid phone or one owned by another Telegram customer.
+    Raises ValueError("taken") when another customer already has it: without SMS verification
+    a typed phone number is no proof of ownership, so records are never merged by phone.
     """
     phone = normalize_phone(raw_phone)
     if customer.phone == phone:
         return phone
-    other = Customer.objects.filter(phone=phone).exclude(pk=customer.pk).first()
-    with transaction.atomic():
-        if other is not None:
-            if other.telegram_id is not None:
-                raise ValueError("taken")
-            other.orders.update(customer=customer)
-            other_cart = Cart.objects.filter(customer=other).first()
-            if other_cart:
-                own = Cart.objects.filter(customer=customer).first()
-                if own:
-                    merge_carts(other_cart, own)
-                else:
-                    other_cart.customer = customer
-                    other_cart.save()
-            if not customer.full_name:
-                customer.full_name = other.full_name
-            other.delete()
-        customer.phone = phone
-        customer.save()
+    if Customer.objects.filter(phone=phone).exclude(pk=customer.pk).exists():
+        raise ValueError("taken")
+    customer.phone = phone
+    customer.save(update_fields=["phone"])
     return phone

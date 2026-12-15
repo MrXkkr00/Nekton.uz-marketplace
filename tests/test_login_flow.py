@@ -75,7 +75,7 @@ def test_profile_phone_of_other_telegram_customer_rejected(client, db):
     assert Customer.objects.get(telegram_id=777).phone is None
 
 
-def test_profile_phone_merges_phone_only_customer(client, db):
+def test_profile_phone_of_guest_customer_does_not_leak_orders(client, db):
     from orders.models import Order
     guest = Customer.objects.create(phone="+998901234567", full_name="Guest")
     Order.objects.create(customer=guest, full_name="G", phone="+998901234567", region="toshkent",
@@ -83,8 +83,9 @@ def test_profile_phone_merges_phone_only_customer(client, db):
     client.post("/auth/webapp/", {"init_data": sign_webapp(USER)})
     client.post("/profile/", {"full_name": "Ali", "phone": "+998901234567", "language": "uz"})
     me = Customer.objects.get(telegram_id=777)
-    assert me.phone == "+998901234567" and me.orders.count() == 1
-    assert not Customer.objects.filter(pk=guest.pk).exists()
+    # no SMS verification: typing someone's phone must not hand over their orders and addresses
+    assert me.orders.count() == 0 and me.phone is None
+    assert Customer.objects.get(pk=guest.pk).orders.count() == 1
 
 
 def test_logout(client, db):
