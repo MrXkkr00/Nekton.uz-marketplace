@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% load ui %}
 {% block title %}{% t "Aloqa" %} — Nekton.uz{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold mb-4">{% t "Aloqa" %}</h1>
-<div class="card p-5 space-y-4 max-w-lg">
+<div class="page-head"><h1 class="h1">{% t "Aloqa" %}</h1></div>
+<div class="panel narrow-sm stack">
   <p class="muted">{% t "Savollaringiz bo'lsa, biz bilan bog'laning" %}</p>
-  <p class="text-xl font-semibold">{{ settings_obj.phone }}</p>
-  <div class="flex flex-wrap gap-3">
-    <a class="btn btn-primary" href="{{ settings_obj.phone_href }}">📞 {% t "Qo'ng'iroq qilish" %}</a>
-    <a class="btn btn-outline" href="{{ settings_obj.telegram_url }}" target="_blank" rel="noopener">✈️ {% t "Telegram'da yozish" %} @{{ settings_obj.telegram_username }}</a>
+  <p class="price-lg">{{ settings_obj.phone }}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ settings_obj.phone_href }}">{% include "partials/icon.html" with i="phone" cls="ic-sm" %}{% t "Qo'ng'iroq qilish" %}</a>
+    <a class="btn btn-outline" href="{{ settings_obj.telegram_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with i="send" cls="ic-sm" %}{% t "Telegram'da yozish" %} @{{ settings_obj.telegram_username }}</a>
   </div>
 </div>
 {% endblock %}

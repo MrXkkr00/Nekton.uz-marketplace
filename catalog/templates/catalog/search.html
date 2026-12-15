@@ -1,12 +1,25 @@
 {% extends "base.html" %}{% load ui %}
 {% block title %}{% t "Qidiruv natijalari" %} — Nekton.uz{% endblock %}
 {% block content %}
-<h1 class="text-xl font-bold mb-3">{% t "Qidiruv natijalari" %}{% if q %}: «{{ q }}»{% endif %}</h1>
+<div class="page-head">
+  <h1 class="h1">{% if q %}«{{ q }}»{% else %}{% t "Qidiruv natijalari" %}{% endif %}</h1>
+  {% if not too_short %}<span class="count">{{ products|length }} {% t "ta mahsulot" %}</span>{% endif %}
+</div>
 {% if too_short %}
-  <p class="muted">{% t "Kamida 2 ta harf kiriting" %}</p>
+  <div class="panel empty">
+    <div class="ico">{% include "partials/icon.html" with i="search" %}</div>
+    <p>{% t "Kamida 2 ta harf kiriting" %}</p>
+  </div>
+{% elif products %}
+  {% include "catalog/_sort.html" %}
+  <div class="grid">
+    {% for product in products %}{% include "catalog/_card.html" %}{% endfor %}
+  </div>
 {% else %}
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-    {% for product in products %}{% include "catalog/_card.html" %}{% empty %}<p class="muted col-span-full">{% t "Hech narsa topilmadi" %}</p>{% endfor %}
+  <div class="panel empty">
+    <div class="ico">{% include "partials/icon.html" with i="search" %}</div>
+    <p>{% t "Hech narsa topilmadi" %}</p>
+    <a href="/catalog/" class="btn btn-primary">{% t "Katalog" %}</a>
   </div>
 {% endif %}
 {% endblock %}

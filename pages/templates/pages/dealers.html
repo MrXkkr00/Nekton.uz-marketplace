@@ -1,12 +1,12 @@
 {% extends "base.html" %}{% load ui %}
 {% block title %}{% t "Dillerlar" %} — Nekton.uz{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold mb-4">{% t "Dillerlar" %}</h1>
-<div class="card p-5 max-w-2xl leading-relaxed">
-  {% if settings_obj.dealers_text %}{{ settings_obj.dealers_text|linebreaks }}{% else %}<p class="muted">{% t "Ma'lumot hali kiritilmagan." %}</p>{% endif %}
-  <div class="mt-4 flex flex-wrap gap-3">
-    <a class="btn btn-primary" href="{{ settings_obj.phone_href }}">📞 {{ settings_obj.phone }}</a>
-    <a class="btn btn-outline" href="{{ settings_obj.telegram_url }}" target="_blank" rel="noopener">✈️ @{{ settings_obj.telegram_username }}</a>
+<div class="page-head"><h1 class="h1">{% t "Dillerlar" %}</h1></div>
+<div class="panel narrow">
+  <div class="prose">{% if settings_obj.dealers_text %}{{ settings_obj.dealers_text|linebreaks }}{% else %}<p class="muted">{% t "Ma'lumot hali kiritilmagan." %}</p>{% endif %}</div>
+  <div class="actions" style="margin-top:18px">
+    <a class="btn btn-primary" href="{{ settings_obj.phone_href }}">{% include "partials/icon.html" with i="phone" cls="ic-sm" %}{{ settings_obj.phone }}</a>
+    <a class="btn btn-outline" href="{{ settings_obj.telegram_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with i="send" cls="ic-sm" %}@{{ settings_obj.telegram_username }}</a>
   </div>
 </div>
 {% endblock %}

@@ -1,0 +1,29 @@
+{% load ui %}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="brand">
+        <a href="/" class="logo"><span class="logo-mark">N</span><span class="logo-word" style="display:block">nekton<span>.uz</span></span></a>
+        <p class="muted" style="margin-top:12px;max-width:36ch">{% t "Uy qushlari uchun Nekton vitaminlari va mineral qo'shimchalari" %}</p>
+      </div>
+      <nav>
+        <h3>{% t "Xaridorlarga" %}</h3>
+        <a href="/catalog/">{% t "Katalog" %}</a>
+        <a href="/cart/">{% t "Savat" %}</a>
+        <a href="/orders/">{% t "Buyurtmalarim" %}</a>
+      </nav>
+      <nav>
+        <h3>{% t "Kompaniya" %}</h3>
+        <a href="{% url 'pages:about' %}">{% t "Biz haqimizda" %}</a>
+        <a href="{% url 'pages:dealers' %}">{% t "Dillerlar" %}</a>
+        <a href="{% url 'pages:contact' %}">{% t "Aloqa" %}</a>
+      </nav>
+      <nav>
+        <h3>{% t "Aloqa" %}</h3>
+        <a href="{{ settings_obj.phone_href }}">{{ settings_obj.phone }}</a>
+        <a href="{{ settings_obj.telegram_url }}" target="_blank" rel="noopener">@{{ settings_obj.telegram_username }}</a>
+      </nav>
+    </div>
+    <p class="footer-bottom">© Nekton.uz — {% t "Qush vitaminlari" %}</p>
+  </div>
+</footer>

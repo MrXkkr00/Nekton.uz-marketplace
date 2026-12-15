@@ -1,0 +1,8 @@
+{% load ui %}
+<div class="toolbar no-scrollbar">
+  <span class="label">{% t "Saralash" %}:</span>
+  <a class="chip{% if sort == 'popular' %} is-active{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort=popular">{% t "Ommabop" %}</a>
+  <a class="chip{% if sort == 'cheap' %} is-active{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort=cheap">{% t "Arzonroq" %}</a>
+  <a class="chip{% if sort == 'expensive' %} is-active{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort=expensive">{% t "Qimmatroq" %}</a>
+  <a class="chip{% if sort == 'name' %} is-active{% endif %}" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}sort=name">{% t "Nomi bo'yicha" %}</a>
+</div>

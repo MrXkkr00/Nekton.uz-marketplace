@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% load ui %}
 {% block title %}{% t "Biz haqimizda" %} — Nekton.uz{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold mb-4">{% t "Biz haqimizda" %}</h1>
-<div class="card p-5 max-w-2xl leading-relaxed">
+<div class="page-head"><h1 class="h1">{% t "Biz haqimizda" %}</h1></div>
+<div class="panel narrow prose">
   {% if settings_obj.about_text %}{{ settings_obj.about_text|linebreaks }}{% else %}<p class="muted">{% t "Ma'lumot hali kiritilmagan." %}</p>{% endif %}
 </div>
 {% endblock %}

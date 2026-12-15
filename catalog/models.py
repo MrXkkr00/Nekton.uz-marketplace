@@ -103,6 +103,17 @@ class Product(models.Model):
         prices = [v.price_usd for v in self.variants.all() if v.is_available]
         return min(prices) if prices else None
 
+    def available_variants(self):
+        return [v for v in self.variants.all() if v.is_available]
+
+    def default_variant(self):
+        """Cheapest available variant: what a one-tap "add to cart" on a card adds."""
+        variants = self.available_variants()
+        return min(variants, key=lambda v: v.price_usd) if variants else None
+
+    def has_size_choice(self) -> bool:
+        return len(self.available_variants()) > 1
+
     def main_image(self):
         images = list(self.images.all())
         for img in images:

@@ -56,5 +56,4 @@ cd ~/nekton_web && ~/virtualenv/nekton_web/3.11/bin/python manage.py resend_unno
 `.env` ga `DEBUG=1` yozing, keyin `python manage.py migrate && python manage.py runserver`. Testlar: `pytest -q`.
 
 ## CSS
-`static/css/app.css` tayyor holda repoda. Shablonlarda yangi Tailwind klass qo'shilsa, dev kompyuterda qayta yig'ing:
-`tailwindcss -i tailwind/input.css -o static/css/app.css --minify` (standalone binary).
+`static/css/app.css` qo'lda yozilgan oddiy CSS (Tailwind va yig'ish bosqichi yo'q). Ranglar, shriftlar va o'lchamlar fayl boshidagi `:root` o'zgaruvchilarida. Shriftlar (Onest, Unbounded) Google Fonts'dan yuklanadi.

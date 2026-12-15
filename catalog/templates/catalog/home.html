@@ -1,28 +1,46 @@
 {% extends "base.html" %}{% load ui %}
 {% block content %}
 {% if settings_obj.banner_active %}
-  <a {% if settings_obj.banner_url %}href="{{ settings_obj.banner_url }}"{% endif %} class="block card overflow-hidden mb-4">
-    {% if settings_obj.banner_image %}<img src="{{ settings_obj.banner_image.url }}" alt="" class="w-full max-h-64 object-cover">{% endif %}
-    {% if settings_obj.banner_text %}<p class="p-4 font-medium">{{ settings_obj.banner_text }}</p>{% endif %}
+  <a {% if settings_obj.banner_url %}href="{{ settings_obj.banner_url }}"{% endif %} class="hero-banner">
+    {% if settings_obj.banner_image %}<img src="{{ settings_obj.banner_image.url }}" alt="{{ settings_obj.banner_text }}">{% endif %}
+    {% if settings_obj.banner_text %}<p>{{ settings_obj.banner_text }}</p>{% endif %}
   </a>
+{% else %}
+  <section class="hero">
+    <div>
+      <h1>{% t "Qushingiz sog'lom va quvnoq bo'lsin" %}</h1>
+      <p>{% t "Nekton vitaminlari: tullash, stress, ko'payish va har kungi parvarish uchun" %}</p>
+      <a href="#mahsulotlar" class="btn btn-primary btn-lg">{% t "Mahsulotlarni ko'rish" %}</a>
+    </div>
+    <div class="hero-jars" aria-hidden="true">
+      {% for product in hero_products %}<div class="hero-item">{% include "catalog/_thumb.html" %}</div>{% endfor %}
+    </div>
+  </section>
 {% endif %}
-<div class="md:hidden -mx-3 px-3 mb-3 flex gap-2 overflow-x-auto no-scrollbar">
-  {% for c in categories %}<a href="/c/{{ c.slug }}/" class="shrink-0 rounded-full px-3 py-1.5 text-sm card">{{ c|loc:'name' }}</a>{% endfor %}
-</div>
-<div class="flex gap-6">
-  {% include "catalog/_sidebar.html" %}
-  <div class="flex-1 min-w-0 space-y-8">
+
+<section class="section">
+  <div class="section-head">
+    <h2 class="h2">{% t "Qushingizga nima kerak?" %}</h2>
+    <a href="/catalog/" class="link small">{% t "Barchasi" %}</a>
+  </div>
+  <div class="cat-tiles is-collapsed">
     {% for c in categories %}
-      <section>
-        <div class="flex items-baseline justify-between mb-3">
-          <h2 class="text-lg font-bold"><a href="/c/{{ c.slug }}/">{{ c|loc:'name' }}</a></h2>
-          <a href="/c/{{ c.slug }}/" class="text-sm text-brand-700">{% t "Barchasi" %} →</a>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {% for product in c.shop_products %}{% include "catalog/_card.html" %}{% endfor %}
-        </div>
-      </section>
+      <a href="/c/{{ c.slug }}/" class="cat-tile">
+        <b>{{ c|loc:'name' }}</b>
+        <span>{{ c.shop_products|length }} {% t "ta mahsulot" %}</span>
+        {% with product=c.shop_products.0 %}<span class="mini" aria-hidden="true">{% include "catalog/_thumb.html" %}</span>{% endwith %}
+      </a>
     {% endfor %}
   </div>
-</div>
+</section>
+
+<section class="section" id="mahsulotlar">
+  <div class="section-head">
+    <h2 class="h2">{% t "Barcha mahsulotlar" %}</h2>
+    <span class="muted small">{{ products|length }} {% t "ta mahsulot" %}</span>
+  </div>
+  <div class="grid">
+    {% for product in products %}{% include "catalog/_card.html" %}{% endfor %}
+  </div>
+</section>
 {% endblock %}

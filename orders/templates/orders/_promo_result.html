@@ -1,9 +1,8 @@
 {% load ui money %}
-<div id="promo-result" class="text-sm">
+<div id="promo-result" style="margin-top:8px">
   {% if promo %}
-    <p class="text-brand-700">✅ {% t "Chegirma" %}: {{ promo.percent }} %</p>
-    <p>{% t "Yangi summa" %}: <b>{{ total|usd }}</b></p>
+    <div class="alert is-ok">{% t "Chegirma" %}: {{ promo.percent }} %. {% t "Yangi summa" %}: <b>{{ total|usd }}</b></div>
   {% elif not_found %}
-    <p class="text-red-600">{% t "Promokod topilmadi" %}</p>
+    <div class="alert is-error">{% t "Promokod topilmadi" %}</div>
   {% endif %}
 </div>

@@ -1,12 +1,14 @@
 {% extends "base.html" %}{% load ui money %}
 {% block title %}{% t "Buyurtma" %} №{{ order.number }} — Nekton.uz{% endblock %}
 {% block content %}
-<div class="card p-8 max-w-lg mx-auto text-center space-y-4">
-  <p class="text-5xl">✅</p>
-  <h1 class="text-xl font-bold">{% t "Buyurtmangiz qabul qilindi, operatorlarimiz siz bilan bog'lanishadi" %}</h1>
-  <p>{% t "Buyurtma raqami" %}: <b>№{{ order.number }}</b></p>
-  <p>{% t "Jami" %}: <b>{{ order.total_usd|usd }}</b>{% if order.discount_percent %} <span class="muted">(−{{ order.discount_percent }} %)</span>{% endif %}</p>
-  <div class="flex flex-col sm:flex-row gap-3 justify-center">
+<div class="panel narrow-sm center" style="padding:40px 24px">
+  <div class="done-ico">{% include "partials/icon.html" with i="check" %}</div>
+  <h1 class="h2">{% t "Buyurtmangiz qabul qilindi, operatorlarimiz siz bilan bog'lanishadi" %}</h1>
+  <div class="kv" style="margin:20px 0 24px">
+    <p><span>{% t "Buyurtma raqami" %}:</span> <b>№{{ order.number }}</b></p>
+    <p><span>{% t "Jami" %}:</span> <b>{{ order.total_usd|usd }}</b>{% if order.discount_percent %} <span class="muted">(−{{ order.discount_percent }} %)</span>{% endif %}</p>
+  </div>
+  <div class="actions center">
     <a href="/orders/{{ order.number }}/" class="btn btn-outline">{% t "Buyurtmalarim" %}</a>
     <a href="/" class="btn btn-primary">{% t "Katalog" %}</a>
   </div>

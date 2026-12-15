@@ -116,3 +116,32 @@ RU.update({
     "ta mahsulot hozir mavjud emas": "товар(а) сейчас нет в наличии",
     "Savatga qo'shildi": "Добавлено в корзину",
 })
+
+RU.update({
+    # storefront redesign
+    "Kabinet": "Кабинет",
+    "Menyu": "Меню",
+    "Buyurtmalar": "Заказы",
+    "Xaridorlarga": "Покупателям",
+    "Kompaniya": "Компания",
+    "Uy qushlari uchun Nekton vitaminlari va mineral qo'shimchalari": "Витамины и минеральные добавки Nekton для домашних птиц",
+    "Qushingiz sog'lom va quvnoq bo'lsin": "Здоровая и весёлая птица",
+    "Nekton vitaminlari: tullash, stress, ko'payish va har kungi parvarish uchun": "Витамины Nekton: для линьки, при стрессе, для размножения и каждого дня",
+    "Mahsulotlarni ko'rish": "Смотреть товары",
+    "Qushingizga nima kerak?": "Что нужно вашей птице?",
+    "ta mahsulot": "товаров",
+    "Barcha mahsulotlar": "Все товары",
+    "Hajmni tanlash": "Выбрать объём",
+    "Saralash": "Сортировка",
+    "Ommabop": "Популярные",
+    "Arzonroq": "Дешевле",
+    "Qimmatroq": "Дороже",
+    "Nomi bo'yicha": "По названию",
+    "Buyurtmalar O'zbekistonning barcha viloyatlariga qabul qilinadi": "Заказы принимаются во все области Узбекистана",
+    "Savollar bo'yicha": "По вопросам",
+    "O'xshash mahsulotlar": "Похожие товары",
+    "Buyurtmangiz": "Ваш заказ",
+    "Katalogdan kerakli mahsulotni tanlang": "Выберите нужный товар в каталоге",
+    "Qabul qiluvchi": "Получатель",
+    "Yetkazib berish": "Доставка",
+})

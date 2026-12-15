@@ -2,16 +2,29 @@
 {% block title %}{{ current|loc:'name' }} — Nekton.uz{% endblock %}
 {% block meta_description %}{{ current|loc:'name' }} — Nekton, {% t "Qush vitaminlari" %}{% endblock %}
 {% block content %}
-<div class="md:hidden -mx-3 px-3 mb-3 flex gap-2 overflow-x-auto">
-  {% for c in categories %}<a href="/c/{{ c.slug }}/" class="shrink-0 rounded-full px-3 py-1.5 text-sm card {% if c.pk == current.pk %}!bg-brand-600 text-white{% endif %}">{{ c|loc:'name' }}</a>{% endfor %}
+<nav class="crumbs" aria-label="breadcrumb"><a href="/">{% t "Bosh sahifa" %}</a><span aria-hidden="true">/</span><a href="/catalog/">{% t "Katalog" %}</a></nav>
+<div class="page-head">
+  <h1 class="h1">{{ current|loc:'name' }}</h1>
+  <span class="count">{{ products|length }} {% t "ta mahsulot" %}</span>
 </div>
-<div class="flex gap-6">
+<div class="chips-row no-scrollbar mobile-only" style="margin-bottom:12px">
+  {% for c in categories %}<a href="/c/{{ c.slug }}/" class="chip{% if c.pk == current.pk %} is-active{% endif %}">{{ c|loc:'name' }}</a>{% endfor %}
+</div>
+<div class="with-aside">
   {% include "catalog/_sidebar.html" %}
-  <div class="flex-1 min-w-0">
-    <h1 class="text-xl font-bold mb-3">{{ current|loc:'name' }}</h1>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-      {% for product in products %}{% include "catalog/_card.html" %}{% empty %}<p class="muted col-span-full">{% t "Bu guruhda hozircha mahsulot yo'q" %}</p>{% endfor %}
-    </div>
+  <div>
+    {% if products %}
+      {% include "catalog/_sort.html" %}
+      <div class="grid">
+        {% for product in products %}{% include "catalog/_card.html" %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="panel empty">
+        <div class="ico">{% include "partials/icon.html" with i="box" %}</div>
+        <p>{% t "Bu guruhda hozircha mahsulot yo'q" %}</p>
+        <a href="/catalog/" class="btn btn-primary">{% t "Katalog" %}</a>
+      </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

@@ -1,28 +1,43 @@
 {% load ui %}
-<header class="sticky top-0 z-30 border-b border-black/5" style="background: var(--bg)">
-  <div class="mx-auto max-w-6xl px-3 sm:px-4 h-14 flex items-center gap-3">
-    <a href="/" class="flex items-center gap-2 font-bold text-lg text-brand-700 shrink-0">
-      <span class="inline-grid place-items-center size-8 rounded-lg bg-brand-600 text-white text-sm">N</span>
-      <span class="hidden sm:inline">Nekton.uz</span>
+<header class="site-header" x-data="{ mega: false }" @keydown.escape.window="mega = false">
+  <div class="wrap header-row">
+    <a href="/" class="logo" aria-label="Nekton.uz">
+      <span class="logo-mark">N</span>
+      <span class="logo-word">nekton<span>.uz</span></span>
     </a>
-    <form action="/search/" method="get" class="flex-1" role="search">
+    <button type="button" class="btn catalog-btn" @click="mega = !mega" :aria-expanded="mega" aria-controls="mega-menu">
+      <span x-show="!mega">{% include "partials/icon.html" with i="menu" %}</span>
+      <span x-show="mega" x-cloak>{% include "partials/icon.html" with i="close" %}</span>
+      {% t "Katalog" %}
+    </button>
+    <form action="/search/" method="get" class="search" role="search">
       <label class="sr-only" for="q">{% t "Qidirish" %}</label>
-      <input id="q" name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="{% t "Mahsulot qidirish..." %}"
-             class="input !py-2 text-sm">
+      <input id="q" name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="{% t "Mahsulot qidirish..." %}" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="{% t "Qidirish" %}">{% include "partials/icon.html" with i="search" cls="ic-sm" %}</button>
     </form>
-    <form action="{% url 'set_language' %}" method="post" class="shrink-0" aria-label="{% t "Tilni tanlash" %}">
+    <form action="{% url 'set_language' %}" method="post" aria-label="{% t "Tilni tanlash" %}">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
       {% if lang == "ru" %}
-        <button name="language" value="uz" class="btn btn-outline !px-2.5 !py-1.5 text-sm">UZ</button>
+        <button name="language" value="uz" class="lang-btn" title="O'zbekcha">UZ</button>
       {% else %}
-        <button name="language" value="ru" class="btn btn-outline !px-2.5 !py-1.5 text-sm">RU</button>
+        <button name="language" value="ru" class="lang-btn" title="Русский">RU</button>
       {% endif %}
     </form>
-    <a href="/cart/" class="relative hidden md:inline-flex btn btn-outline !px-3 !py-1.5" aria-label="{% t "Savat" %}">
-      🛒 <span class="text-sm">{% t "Savat" %}</span>
-      {% include "cart/_badge.html" %}
-    </a>
-    <a href="/profile/" class="hidden md:inline-flex text-sm muted">{% if current_customer %}{{ current_customer.full_name|default:"Profil"|truncatechars:16 }}{% else %}{% t "Kirish" %}{% endif %}</a>
+    <nav class="header-actions" aria-label="{% t "Kabinet" %}">
+      <a href="/orders/" class="h-action">{% include "partials/icon.html" with i="box" %}{% t "Buyurtmalar" %}</a>
+      <a href="/profile/" class="h-action">{% include "partials/icon.html" with i="user" %}{% if current_customer %}{{ current_customer.full_name|default:"Profil"|truncatechars:12 }}{% else %}{% t "Kirish" %}{% endif %}</a>
+      <a href="/cart/" class="h-action">{% include "partials/icon.html" with i="cart" %}{% t "Savat" %}{% include "cart/_badge.html" %}</a>
+    </nav>
+  </div>
+  <nav class="wrap cat-strip no-scrollbar" aria-label="{% t "Guruhlar" %}">
+    {% for c in nav_categories|slice:":12" %}<a href="/c/{{ c.slug }}/" {% if current and current.pk == c.pk %}class="is-active"{% endif %}>{{ c|loc:'name' }}</a>{% endfor %}
+  </nav>
+  <div id="mega-menu" class="mega" x-show="mega" x-cloak @click.outside="mega = false" x-transition.opacity>
+    <div class="wrap">
+      <div class="mega-inner">
+        {% for c in nav_categories %}<a href="/c/{{ c.slug }}/">{{ c|loc:'name' }}</a>{% endfor %}
+      </div>
+    </div>
   </div>
 </header>

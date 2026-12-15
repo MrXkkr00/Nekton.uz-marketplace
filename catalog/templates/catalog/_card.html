@@ -1,21 +1,32 @@
 {% load ui money %}
-{% with img=product.main_image price=product.min_price %}
-<article class="card overflow-hidden flex flex-col">
-  <a href="/p/{{ product.slug }}/" class="block aspect-square bg-brand-50">
+{% with img=product.main_image price=product.min_price dv=product.default_variant %}
+<article class="card{% if price is None %} is-out{% endif %}">
+  <a href="/p/{{ product.slug }}/" class="card-media" tabindex="-1" aria-hidden="true">
     {% if img %}
-      <img src="{{ img.thumb.url }}" alt="{{ product|loc:'name' }}" loading="lazy" width="400" height="400" class="w-full h-full object-cover">
+      <img src="{{ img.thumb.url }}" alt="{{ product|loc:'name' }}" loading="lazy" width="400" height="400">
     {% else %}
-      <div class="w-full h-full grid place-items-center">{% include "catalog/_jar.html" %}</div>
+      <span class="media-fill">{% include "catalog/_jar.html" %}</span>
     {% endif %}
+    {% if price is None %}<span class="card-flag">{% t "Mavjud emas" %}</span>{% endif %}
   </a>
-  <div class="p-3 flex flex-col gap-1 flex-1">
-    <a href="/p/{{ product.slug }}/" class="font-medium leading-snug line-clamp-2">{{ product|loc:'name' }}</a>
+  <div class="card-body">
     {% if price is not None %}
-      <p class="text-brand-700 font-semibold">{% if lang == "ru" %}{% t "dan boshlab" %} {{ price|usd }}{% else %}{{ price|usd }} dan{% endif %}</p>
-      <a href="/p/{{ product.slug }}/" class="btn btn-primary mt-auto !py-2 text-sm">{% t "Savatga" %}</a>
-    {% else %}
-      <p class="muted text-sm mt-auto">{% t "Mavjud emas" %}</p>
+      <p class="card-price">{% if product.has_size_choice and lang == "ru" %}<span class="from">{% t "dan boshlab" %}</span>{% endif %}<span class="price">{{ price|usd }}</span>{% if product.has_size_choice and lang != "ru" %}<span class="from">dan</span>{% endif %}</p>
     {% endif %}
+    <a href="/p/{{ product.slug }}/" class="card-name">{{ product|loc:'name' }}</a>
+    <p class="card-sizes">{% for v in product.variants.all %}{{ v.size }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <div class="card-cta">
+      {% if dv and not product.has_size_choice %}
+        <form hx-post="/cart/add/" hx-swap="none" data-add-to-cart>
+          <input type="hidden" name="variant_id" value="{{ dv.pk }}"><input type="hidden" name="quantity" value="1">
+          <button class="btn btn-primary">{% include "partials/icon.html" with i="cart" cls="ic-sm" %}{% t "Savatga" %}</button>
+        </form>
+      {% elif dv %}
+        <a href="/p/{{ product.slug }}/" class="btn btn-primary">{% t "Hajmni tanlash" %}</a>
+      {% else %}
+        <a href="/p/{{ product.slug }}/" class="btn btn-ghost">{% t "Batafsil" %}</a>
+      {% endif %}
+    </div>
   </div>
 </article>
 {% endwith %}

@@ -5,38 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}Nekton.uz — {% t "Qush vitaminlari" %}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Nekton — {% t "Qush vitaminlari" %}{% endblock %}">
-  <meta name="theme-color" content="#17853b">
+  <meta name="theme-color" content="#FFC93C">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="{% static 'icons/icon-192.png' %}">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="{% static 'js/htmx.min.js' %}"></script>
+  <script defer src="{% static 'js/ui.js' %}"></script>
   <script defer src="{% static 'js/alpine.min.js' %}"></script>
   <script defer src="{% static 'js/tg.js' %}"></script>
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen font-sans antialiased" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-      data-logged-in="{% if current_customer %}1{% else %}0{% endif %}">
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      data-logged-in="{% if current_customer %}1{% else %}0{% endif %}"
+      data-msg-added="{% t "Savatga qo'shildi" %}" data-msg-go="{% t "Savatga o'tish" %}" data-msg-error="{% t "Mavjud emas" %}">
   {% include "partials/header.html" %}
-  <div class="mx-auto max-w-6xl px-3 sm:px-4 pb-24 md:pb-10 pt-3">
-    {% if messages %}
-      <div class="mb-3 space-y-2">
-        {% for m in messages %}<div class="card px-4 py-3 text-sm {% if m.tags == 'error' %}text-red-700{% endif %}">{{ m }}</div>{% endfor %}
-      </div>
-    {% endif %}
-    {% block content %}{% endblock %}
-  </div>
-  <footer class="hidden md:block border-t border-black/5 py-6 text-sm muted">
-    <div class="mx-auto max-w-6xl px-4 flex flex-wrap gap-x-6 gap-y-2 justify-between">
-      <span>© Nekton.uz — {% t "Qush vitaminlari" %}</span>
-      <nav class="flex gap-4">
-        <a href="{% url 'pages:dealers' %}">{% t "Dillerlar" %}</a>
-        <a href="{% url 'pages:about' %}">{% t "Biz haqimizda" %}</a>
-        <a href="{% url 'pages:contact' %}">{% t "Aloqa" %}</a>
-      </nav>
+  <main class="page">
+    <div class="wrap">
+      {% if messages %}
+        <div class="messages">
+          {% for m in messages %}<div class="alert{% if m.tags == 'error' %} is-error{% elif m.tags == 'success' %} is-ok{% endif %}">{{ m }}</div>{% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
     </div>
-  </footer>
+  </main>
+  {% include "partials/footer.html" %}
+  {% block after_main %}{% endblock %}
   {% include "partials/bottom_nav.html" %}
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
 </body>
 </html>

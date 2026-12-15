@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{% t "Katalog" %} — Nekton.uz{% endblock %}
+{% block content %}
+<div class="page-head"><h1 class="h1">{% t "Katalog" %}</h1></div>
+<div class="cat-list">
+  {% for c in categories %}
+    <a href="/c/{{ c.slug }}/">
+      {% with product=c.shop_products.0 %}<span class="mini" aria-hidden="true">{% include "catalog/_thumb.html" %}</span>{% endwith %}
+      <b>{{ c|loc:'name' }}</b>
+      <small>{{ c.shop_products|length }}</small>
+    </a>
+  {% empty %}
+    <p class="empty muted">{% t "Bu guruhda hozircha mahsulot yo'q" %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

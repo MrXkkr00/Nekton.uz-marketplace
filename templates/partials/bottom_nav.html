@@ -1,16 +1,13 @@
 {% load ui %}
-<nav id="bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-black/10 grid grid-cols-4 text-xs"
-     style="background: var(--bg); padding-bottom: env(safe-area-inset-bottom)">
+<nav id="bottom-nav" class="bottom-nav" aria-label="{% t "Menyu" %}">
   {% with p=request.path %}
-  <a href="/" class="flex flex-col items-center py-2 {% if p == '/' or p|slice:':3' == '/c/' or p|slice:':3' == '/p/' %}text-brand-600 font-semibold{% else %}muted{% endif %}">
-    <span class="text-lg">🏠</span>{% t "Katalog" %}</a>
-  <a href="/cart/" class="relative flex flex-col items-center py-2 {% if p|slice:':5' == '/cart' or p|slice:':9' == '/checkout' %}text-brand-600 font-semibold{% else %}muted{% endif %}">
-    <span class="text-lg">🛒</span>{% t "Savat" %}
-    <span class="cart-count absolute top-1 left-1/2 ml-2 min-w-4 h-4 px-1 rounded-full bg-brand-600 text-white text-[10px] grid place-items-center {% if not cart_count %}hidden{% endif %}">{{ cart_count }}</span>
+  <a href="/" class="{% if p == '/' %}is-active{% endif %}">{% include "partials/icon.html" with i="home" %}{% t "Bosh sahifa" %}</a>
+  <a href="/catalog/" class="{% if p == '/catalog/' or p|slice:':3' == '/c/' or p|slice:':3' == '/p/' or p|slice:':8' == '/search/' %}is-active{% endif %}">{% include "partials/icon.html" with i="grid" %}{% t "Katalog" %}</a>
+  <a href="/cart/" class="{% if p|slice:':5' == '/cart' or p|slice:':9' == '/checkout' %}is-active{% endif %}">
+    {% include "partials/icon.html" with i="cart" %}{% t "Savat" %}
+    <span class="badge js-cart-count{% if not cart_count %} hidden{% endif %}">{{ cart_count }}</span>
   </a>
-  <a href="/orders/" class="flex flex-col items-center py-2 {% if p|slice:':7' == '/orders' %}text-brand-600 font-semibold{% else %}muted{% endif %}">
-    <span class="text-lg">📦</span>{% t "Buyurtmalarim" %}</a>
-  <a href="/profile/" class="flex flex-col items-center py-2 {% if p|slice:':8' == '/profile' %}text-brand-600 font-semibold{% else %}muted{% endif %}">
-    <span class="text-lg">👤</span>{% t "Profil" %}</a>
+  <a href="/orders/" class="{% if p|slice:':7' == '/orders' %}is-active{% endif %}">{% include "partials/icon.html" with i="box" %}{% t "Buyurtmalar" %}</a>
+  <a href="/profile/" class="{% if p|slice:':8' == '/profile' or p|slice:':6' == '/login' %}is-active{% endif %}">{% include "partials/icon.html" with i="user" %}{% t "Profil" %}</a>
   {% endwith %}
 </nav>

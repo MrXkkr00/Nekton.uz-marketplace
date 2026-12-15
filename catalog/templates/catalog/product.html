@@ -1,74 +1,103 @@
 {% extends "base.html" %}{% load ui money %}
 {% block title %}{{ product|loc:'name' }} — Nekton.uz{% endblock %}
 {% block meta_description %}{{ product|loc:'description'|truncatechars:160 }}{% endblock %}
+{% block body_class %}has-buybar{% endblock %}
 {% block content %}
-<nav class="text-sm muted mb-3"><a href="/">{% t "Bosh sahifa" %}</a>
-  {% for c in product_categories|slice:":1" %} / <a href="/c/{{ c.slug }}/">{{ c|loc:'name' }}</a>{% endfor %}</nav>
-<div class="grid md:grid-cols-2 gap-6"
-     x-data="{ sel: null, qty: 1, price: '', added: false }"
-     x-init="const b = $el.querySelector('[data-variant]:not([disabled])'); if (b) { sel = +b.dataset.variant; price = b.dataset.price }">
-  <div x-data="{ i: 0 }">
-    <div class="card overflow-hidden aspect-square bg-brand-50">
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href="/">{% t "Bosh sahifa" %}</a>
+  {% for c in product_categories|slice:":1" %}<span aria-hidden="true">/</span><a href="/c/{{ c.slug }}/">{{ c|loc:'name' }}</a>{% endfor %}
+</nav>
+
+<div class="pdp"
+     x-data="{ sel: null, qty: 1, price: '{{ product.min_price|usd }}', size: '' }"
+     x-init="const b = $el.querySelector('[data-variant]:not([disabled])'); if (b) { sel = +b.dataset.variant; price = b.dataset.price; size = b.dataset.size }">
+
+  <div class="gallery" x-data="{ i: 0 }">
+    <div class="gallery-main">
       {% for img in images %}
-        <img src="{{ img.image.url }}" alt="{{ product|loc:'name' }}" x-show="i === {{ forloop.counter0 }}" {% if not forloop.first %}x-cloak loading="lazy"{% endif %} class="w-full h-full object-contain">
+        <img src="{{ img.image.url }}" alt="{{ product|loc:'name' }}" x-show="i === {{ forloop.counter0 }}" {% if not forloop.first %}x-cloak loading="lazy"{% endif %}>
       {% empty %}
-        <div class="w-full h-full grid place-items-center">{% include "catalog/_jar.html" %}</div>
+        {% include "catalog/_jar.html" %}
       {% endfor %}
     </div>
     {% if images|length > 1 %}
-      <div class="mt-2 flex gap-2 overflow-x-auto">
-        {% for img in images %}<button type="button" @click="i = {{ forloop.counter0 }}" class="size-16 shrink-0 card overflow-hidden" :class="i === {{ forloop.counter0 }} && 'ring-2 ring-brand-500'"><img src="{{ img.thumb.url }}" alt="" class="w-full h-full object-cover"></button>{% endfor %}
+      <div class="thumbs no-scrollbar">
+        {% for img in images %}<button type="button" @click="i = {{ forloop.counter0 }}" :class="i === {{ forloop.counter0 }} && 'is-active'" aria-label="{{ forloop.counter }}"><img src="{{ img.thumb.url }}" alt=""></button>{% endfor %}
       </div>
     {% endif %}
   </div>
 
-  <div class="space-y-4">
-    <h1 class="text-2xl font-bold">{{ product|loc:'name' }}</h1>
-    <div class="flex flex-wrap gap-2 text-xs">
-      {% for c in product_categories %}<a href="/c/{{ c.slug }}/" class="rounded-full bg-brand-50 text-brand-700 px-2.5 py-1">{{ c|loc:'name' }}</a>{% endfor %}
-    </div>
-
+  <div class="pdp-info">
+    <h1 class="pdp-title">{{ product|loc:'name' }}</h1>
     <div>
-      <p class="text-sm muted mb-2">{% t "Hajm" %}</p>
-      <div class="flex flex-wrap gap-2">
+      <p class="opt-label">{% t "Hajm" %}<span x-show="size" x-text="': ' + size"></span></p>
+      <div class="sizes">
         {% for v in variants %}
-          <button type="button" data-variant="{{ v.pk }}" data-price="{{ v.price_usd|usd }}" data-size="{{ v.size }}" {% if not v.is_available %}disabled{% endif %}
-                  @click="sel = {{ v.pk }}; price = $el.dataset.price"
-                  :class="sel === {{ v.pk }} ? 'bg-brand-600 text-white border-brand-600' : ''"
-                  class="btn btn-outline !py-2 text-sm disabled:line-through">
-            <span x-show="sel === {{ v.pk }}">✅</span>{{ v.size }}{% if not v.is_available %} · {% t "Mavjud emas" %}{% endif %}
+          <button type="button" class="size" data-variant="{{ v.pk }}" data-price="{{ v.price_usd|usd }}" data-size="{{ v.size }}" {% if not v.is_available %}disabled title="{% t "Mavjud emas" %}"{% endif %}
+                  @click="sel = {{ v.pk }}; price = $el.dataset.price; size = $el.dataset.size"
+                  :class="sel === {{ v.pk }} && 'is-active'" :aria-pressed="sel === {{ v.pk }}">
+            <b>{{ v.size }}</b><small>{% if v.is_available %}{{ v.price_usd|usd }}{% else %}{% t "Mavjud emas" %}{% endif %}</small>
           </button>
         {% endfor %}
       </div>
     </div>
-
-    <p class="text-3xl font-bold text-brand-700" x-text="price">{{ product.min_price|usd }}</p>
-
-    <form hx-post="/cart/add/" hx-swap="none" @htmx:after-request="if ($event.detail.successful) added = true" class="space-y-3">
-      <input type="hidden" name="variant_id" :value="sel">
-      <div class="flex items-center gap-3">
-        <span class="text-sm muted">{% t "Soni" %}</span>
-        <div class="flex items-center card">
-          <button type="button" class="px-4 py-2 text-lg" @click="qty = Math.max(1, qty - 1)" aria-label="−">−</button>
-          <input name="quantity" x-model.number="qty" type="number" min="1" max="99" class="w-14 text-center bg-transparent outline-none" value="1">
-          <button type="button" class="px-4 py-2 text-lg" @click="qty = Math.min(99, qty + 1)" aria-label="+">+</button>
-        </div>
-      </div>
-      <button type="submit" class="btn btn-primary w-full sm:w-auto" :disabled="!sel">🛒 {% t "Savatga qo'shish" %}</button>
-      <div x-show="added" x-cloak class="card p-3 flex items-center justify-between gap-3 text-sm">
-        <span>✅ {% t "Savatga qo'shildi" %}</span>
-        <a href="/cart/" class="btn btn-primary !py-1.5">{% t "Savatga o'tish" %}</a>
-      </div>
-    </form>
-
-    <div class="card p-4">
-      <h2 class="font-semibold mb-2">{% t "Ta'rif" %}</h2>
+    <div>
+      <h2 class="panel-title">{% t "Ta'rif" %}</h2>
       {% if product.description %}
-        <div class="text-sm leading-relaxed whitespace-pre-line">{{ product|loc:'description' }}</div>
+        <div class="desc">{{ product|loc:'description' }}</div>
       {% else %}
-        <p class="text-sm muted">{% t "Ta'rif tez orada qo'shiladi" %}</p>
+        <p class="muted">{% t "Ta'rif tez orada qo'shiladi" %}</p>
       {% endif %}
     </div>
+    {% if product_categories %}
+      <div>
+        <p class="opt-label">{% t "Guruhlar" %}</p>
+        <div class="tags">{% for c in product_categories %}<a href="/c/{{ c.slug }}/" class="tag">{{ c|loc:'name' }}</a>{% endfor %}</div>
+      </div>
+    {% endif %}
   </div>
+
+  <aside class="buybox">
+    <div class="panel stack">
+      <p class="price-lg" x-text="price">{{ product.min_price|usd }}</p>
+      <form hx-post="/cart/add/" hx-swap="none" data-add-to-cart class="stack">
+        <input type="hidden" name="variant_id" :value="sel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span class="muted small">{% t "Soni" %}</span>
+          <div class="qty">
+            <button type="button" @click="qty = Math.max(1, qty - 1)" aria-label="−">−</button>
+            <input name="quantity" x-model.number="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="{% t "Soni" %}">
+            <button type="button" @click="qty = Math.min(99, qty + 1)" aria-label="+">+</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" :disabled="!sel">{% include "partials/icon.html" with i="cart" cls="ic-sm" %}{% t "Savatga qo'shish" %}</button>
+      </form>
+    </div>
+    <div class="panel perks">
+      <div>{% include "partials/icon.html" with i="truck" %}<span>{% t "Buyurtmalar O'zbekistonning barcha viloyatlariga qabul qilinadi" %}</span></div>
+      <div>{% include "partials/icon.html" with i="wallet" %}<span>{% t "To'lov buyurtma yetkazilganda operator bilan kelishiladi" %}</span></div>
+      <div>{% include "partials/icon.html" with i="phone" %}<span>{% t "Savollar bo'yicha" %}: <a class="link" href="{{ settings_obj.phone_href }}">{{ settings_obj.phone }}</a></span></div>
+    </div>
+  </aside>
+
+  {% if product.min_price is not None %}
+  <form class="buybar" hx-post="/cart/add/" hx-swap="none" data-add-to-cart>
+    <input type="hidden" name="variant_id" :value="sel"><input type="hidden" name="quantity" :value="qty">
+    <div>
+      <p class="price" x-text="price">{{ product.min_price|usd }}</p>
+      <p class="muted small" x-text="size"></p>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg" :disabled="!sel">{% t "Savatga qo'shish" %}</button>
+  </form>
+  {% endif %}
 </div>
+
+{% if related %}
+<section class="section">
+  <div class="section-head"><h2 class="h2">{% t "O'xshash mahsulotlar" %}</h2></div>
+  <div class="grid">
+    {% for product in related %}{% include "catalog/_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

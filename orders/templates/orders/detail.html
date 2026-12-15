@@ -1,28 +1,29 @@
 {% extends "base.html" %}{% load ui money regions %}
 {% block title %}{% t "Buyurtma" %} №{{ order.number }} — Nekton.uz{% endblock %}
 {% block content %}
-<div class="max-w-2xl space-y-4">
-  <div class="flex items-center justify-between">
-    <h1 class="text-2xl font-bold">{% t "Buyurtma" %} №{{ order.number }}</h1>
-    <span class="text-sm rounded-full px-3 py-1 bg-brand-50 text-brand-700">{{ order.get_status_display|tr }}</span>
+<nav class="crumbs"><a href="/orders/">{% t "Buyurtmalarim" %}</a><span aria-hidden="true">/</span><span>№{{ order.number }}</span></nav>
+<div class="narrow stack">
+  <div class="page-head" style="margin:0">
+    <h1 class="h1">{% t "Buyurtma" %} №{{ order.number }}</h1>
+    <span class="status{% if order.status == 'cancelled' %} is-cancelled{% elif order.status == 'delivered' %} is-done{% endif %}">{{ order.get_status_display|tr }}</span>
   </div>
-  <div class="card p-4 space-y-2">
+  <div class="panel stack">
     {% for item in items %}
-      <div class="flex justify-between gap-3 text-sm"><span>{{ item.product_name }} · {{ item.size }} × {{ item.quantity }}</span><span>{{ item.line_total|usd }}</span></div>
+      <div class="sum-item"><span>{{ item.product_name }}, {{ item.size }} × {{ item.quantity }}</span><span style="white-space:nowrap">{{ item.line_total|usd }}</span></div>
     {% endfor %}
     {% if order.discount_percent %}
-      <div class="flex justify-between text-sm muted border-t border-black/10 pt-2"><span>{% t "Summa" %}</span><span>{{ order.subtotal_usd|usd }}</span></div>
-      <div class="flex justify-between text-sm muted"><span>{% t "Chegirma" %} ({{ order.promo_code }})</span><span>−{{ order.discount_percent }} %</span></div>
+      <div class="sum-row muted" style="padding-top:10px;border-top:1px solid var(--line)"><span>{% t "Summa" %}</span><span>{{ order.subtotal_usd|usd }}</span></div>
+      <div class="sum-row muted"><span>{% t "Chegirma" %} ({{ order.promo_code }})</span><span>−{{ order.discount_percent }} %</span></div>
     {% endif %}
-    <div class="flex justify-between font-bold border-t border-black/10 pt-2"><span>{% t "Jami" %}</span><span>{{ order.total_usd|usd }}</span></div>
+    <div class="sum-total"><span>{% t "Jami" %}</span><span class="price">{{ order.total_usd|usd }}</span></div>
   </div>
-  <div class="card p-4 text-sm space-y-1">
-    <p><span class="muted">{% t "Sana" %}:</span> {{ order.created_at|date:"d.m.Y H:i" }}</p>
-    <p><span class="muted">{% t "Manzil" %}:</span> {{ order.region|region_name }}, {{ order.address }}</p>
-    {% if order.comment %}<p><span class="muted">{% t "Izoh" %}:</span> {{ order.comment }}</p>{% endif %}
+  <div class="panel kv">
+    <p><span>{% t "Sana" %}:</span> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+    <p><span>{% t "Manzil" %}:</span> {{ order.region|region_name }}, {{ order.address }}</p>
+    {% if order.comment %}<p><span>{% t "Izoh" %}:</span> {{ order.comment }}</p>{% endif %}
   </div>
   <form method="post" action="/orders/{{ order.number }}/reorder/">{% csrf_token %}
-    <button class="btn btn-primary">🔁 {% t "Qayta buyurtma" %}</button>
+    <button class="btn btn-primary btn-lg">{% include "partials/icon.html" with i="repeat" cls="ic-sm" %}{% t "Qayta buyurtma" %}</button>
   </form>
 </div>
 {% endblock %}

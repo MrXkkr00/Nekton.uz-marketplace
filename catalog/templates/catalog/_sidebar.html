@@ -1,9 +1,9 @@
 {% load ui %}
-<aside class="hidden md:block w-56 shrink-0">
-  <nav class="card p-2 sticky top-20 max-h-[80vh] overflow-auto text-sm">
-    <p class="px-2 py-1.5 font-semibold">{% t "Guruhlar" %}</p>
+<aside class="aside">
+  <h2>{% t "Guruhlar" %}</h2>
+  <nav>
     {% for c in categories %}
-      <a href="/c/{{ c.slug }}/" class="block rounded-lg px-2 py-1.5 hover:bg-brand-50 {% if current and current.pk == c.pk %}bg-brand-50 text-brand-700 font-medium{% endif %}">{{ c|loc:'name' }}</a>
+      <a href="/c/{{ c.slug }}/" {% if current and current.pk == c.pk %}class="is-active" aria-current="page"{% endif %}>{{ c|loc:'name' }}{% if c.shop_products %}<small>{{ c.shop_products|length }}</small>{% endif %}</a>
     {% endfor %}
   </nav>
 </aside>

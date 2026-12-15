@@ -1,2 +1,2 @@
 <span id="cart-badge" hx-get="/cart/badge/" hx-trigger="cartChanged from:body" hx-swap="outerHTML"
-      class="{% if not cart_count %}hidden {% endif %}min-w-5 h-5 px-1 rounded-full bg-brand-600 text-white text-xs grid place-items-center">{{ cart_count }}</span>
+      class="badge{% if not cart_count %} hidden{% endif %}">{{ cart_count }}</span>

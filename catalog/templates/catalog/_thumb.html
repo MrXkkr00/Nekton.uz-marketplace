@@ -1,0 +1,1 @@
+{% with img=product.main_image %}{% if img %}<img src="{{ img.thumb.url }}" alt="" loading="lazy">{% else %}{% include "catalog/_jar.html" %}{% endif %}{% endwith %}
