@@ -1,0 +1,11 @@
+Django>=5.1,<6
+psycopg[binary]>=3.2
+dj-database-url>=2.2
+django-unfold>=0.40
+Pillow>=10.4
+openpyxl>=3.1
+requests>=2.32
+whitenoise>=6.7
+pytest>=8
+pytest-django>=4.9
+requests-mock>=1.12
