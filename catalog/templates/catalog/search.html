@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{% t "Qidiruv natijalari" %} — Nekton.uz{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-3">{% t "Qidiruv natijalari" %}{% if q %}: «{{ q }}»{% endif %}</h1>
+{% if too_short %}
+  <p class="muted">{% t "Kamida 2 ta harf kiriting" %}</p>
+{% else %}
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+    {% for product in products %}{% include "catalog/_card.html" %}{% empty %}<p class="muted col-span-full">{% t "Hech narsa topilmadi" %}</p>{% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

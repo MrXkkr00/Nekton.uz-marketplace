@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% load ui money %}
+{% block title %}{{ product|loc:'name' }} — Nekton.uz{% endblock %}
+{% block meta_description %}{{ product|loc:'description'|truncatechars:160 }}{% endblock %}
+{% block content %}
+<nav class="text-sm muted mb-3"><a href="/">{% t "Bosh sahifa" %}</a>
+  {% for c in product_categories|slice:":1" %} / <a href="/c/{{ c.slug }}/">{{ c|loc:'name' }}</a>{% endfor %}</nav>
+<div class="grid md:grid-cols-2 gap-6"
+     x-data="{ sel: null, qty: 1, price: '', added: false }"
+     x-init="const b = $el.querySelector('[data-variant]:not([disabled])'); if (b) { sel = +b.dataset.variant; price = b.dataset.price }">
+  <div x-data="{ i: 0 }">
+    <div class="card overflow-hidden aspect-square bg-brand-50">
+      {% for img in images %}
+        <img src="{{ img.image.url }}" alt="{{ product|loc:'name' }}" x-show="i === {{ forloop.counter0 }}" {% if not forloop.first %}x-cloak loading="lazy"{% endif %} class="w-full h-full object-contain">
+      {% empty %}
+        <div class="w-full h-full grid place-items-center text-7xl text-brand-600/60">🐦</div>
+      {% endfor %}
+    </div>
+    {% if images|length > 1 %}
+      <div class="mt-2 flex gap-2 overflow-x-auto">
+        {% for img in images %}<button type="button" @click="i = {{ forloop.counter0 }}" class="size-16 shrink-0 card overflow-hidden" :class="i === {{ forloop.counter0 }} && 'ring-2 ring-brand-500'"><img src="{{ img.thumb.url }}" alt="" class="w-full h-full object-cover"></button>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="space-y-4">
+    <h1 class="text-2xl font-bold">{{ product|loc:'name' }}</h1>
+    <div class="flex flex-wrap gap-2 text-xs">
+      {% for c in product_categories %}<a href="/c/{{ c.slug }}/" class="rounded-full bg-brand-50 text-brand-700 px-2.5 py-1">{{ c|loc:'name' }}</a>{% endfor %}
+    </div>
+
+    <div>
+      <p class="text-sm muted mb-2">{% t "Hajm" %}</p>
+      <div class="flex flex-wrap gap-2">
+        {% for v in variants %}
+          <button type="button" data-variant="{{ v.pk }}" data-price="{{ v.price_usd|usd }}" data-size="{{ v.size }}" {% if not v.is_available %}disabled{% endif %}
+                  @click="sel = {{ v.pk }}; price = $el.dataset.price"
+                  :class="sel === {{ v.pk }} ? 'bg-brand-600 text-white border-brand-600' : ''"
+                  class="btn btn-outline !py-2 text-sm disabled:line-through">
+            <span x-show="sel === {{ v.pk }}">✅</span>{{ v.size }}{% if not v.is_available %} · {% t "Mavjud emas" %}{% endif %}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="text-3xl font-bold text-brand-700" x-text="price">{{ product.min_price|usd }}</p>
+
+    <form hx-post="/cart/add/" hx-swap="none" @htmx:after-request="if ($event.detail.successful) added = true" class="space-y-3">
+      <input type="hidden" name="variant_id" :value="sel">
+      <div class="flex items-center gap-3">
+        <span class="text-sm muted">{% t "Soni" %}</span>
+        <div class="flex items-center card">
+          <button type="button" class="px-4 py-2 text-lg" @click="qty = Math.max(1, qty - 1)" aria-label="−">−</button>
+          <input name="quantity" x-model.number="qty" type="number" min="1" max="99" class="w-14 text-center bg-transparent outline-none" value="1">
+          <button type="button" class="px-4 py-2 text-lg" @click="qty = Math.min(99, qty + 1)" aria-label="+">+</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-full sm:w-auto" :disabled="!sel">🛒 {% t "Savatga qo'shish" %}</button>
+      <div x-show="added" x-cloak class="card p-3 flex items-center justify-between gap-3 text-sm">
+        <span>✅ {% t "Savatga qo'shildi" %}</span>
+        <a href="/cart/" class="btn btn-primary !py-1.5">{% t "Savatga o'tish" %}</a>
+      </div>
+    </form>
+
+    {% if product.description %}
+      <div class="card p-4">
+        <h2 class="font-semibold mb-2">{% t "Ta'rif" %}</h2>
+        <div class="text-sm leading-relaxed whitespace-pre-line">{{ product|loc:'description' }}</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{{ current|loc:'name' }} — Nekton.uz{% endblock %}
+{% block meta_description %}{{ current|loc:'name' }} — Nekton, {% t "Qush vitaminlari" %}{% endblock %}
+{% block content %}
+<div class="md:hidden -mx-3 px-3 mb-3 flex gap-2 overflow-x-auto">
+  {% for c in categories %}<a href="/c/{{ c.slug }}/" class="shrink-0 rounded-full px-3 py-1.5 text-sm card {% if c.pk == current.pk %}!bg-brand-600 text-white{% endif %}">{{ c|loc:'name' }}</a>{% endfor %}
+</div>
+<div class="flex gap-6">
+  {% include "catalog/_sidebar.html" %}
+  <div class="flex-1 min-w-0">
+    <h1 class="text-xl font-bold mb-3">{{ current|loc:'name' }}</h1>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+      {% for product in products %}{% include "catalog/_card.html" %}{% empty %}<p class="muted col-span-full">{% t "Bu guruhda hozircha mahsulot yo'q" %}</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

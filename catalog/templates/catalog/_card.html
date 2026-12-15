@@ -1,0 +1,21 @@
+{% load ui money %}
+{% with img=product.main_image price=product.min_price %}
+<article class="card overflow-hidden flex flex-col">
+  <a href="/p/{{ product.slug }}/" class="block aspect-square bg-brand-50">
+    {% if img %}
+      <img src="{{ img.thumb.url }}" alt="{{ product|loc:'name' }}" loading="lazy" width="400" height="400" class="w-full h-full object-cover">
+    {% else %}
+      <div class="w-full h-full grid place-items-center text-4xl text-brand-600/60">🐦</div>
+    {% endif %}
+  </a>
+  <div class="p-3 flex flex-col gap-1 flex-1">
+    <a href="/p/{{ product.slug }}/" class="font-medium leading-snug line-clamp-2">{{ product|loc:'name' }}</a>
+    {% if price is not None %}
+      <p class="text-brand-700 font-semibold">{% if lang == "ru" %}{% t "dan boshlab" %} {{ price|usd }}{% else %}{{ price|usd }} dan{% endif %}</p>
+      <a href="/p/{{ product.slug }}/" class="btn btn-primary mt-auto !py-2 text-sm">{% t "Savatga" %}</a>
+    {% else %}
+      <p class="muted text-sm mt-auto">{% t "Mavjud emas" %}</p>
+    {% endif %}
+  </div>
+</article>
+{% endwith %}
