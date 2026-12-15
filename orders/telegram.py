@@ -52,7 +52,7 @@ def _group_id() -> str:
 
 
 def _call(method: str, payload: dict) -> None:
-    resp = requests.post(API.format(token=settings.TELEGRAM_BOT_TOKEN, method=method), json=payload, timeout=5)
+    resp = requests.post(API.format(token=settings.TELEGRAM_BOT_TOKEN, method=method), json=payload, timeout=(3, 5))
     if resp.status_code != 200 or not resp.json().get("ok"):
         raise RuntimeError(f"Telegram {method} failed: {resp.status_code} {resp.text[:200]}")
 

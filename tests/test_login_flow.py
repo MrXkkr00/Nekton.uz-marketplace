@@ -42,14 +42,20 @@ def test_webapp_bad_data_403(client, db):
 
 
 def test_widget_login_redirects(client, db):
+    import re
+    state = re.search(r"state=([0-9a-f]+)", client.get("/login/").content.decode()).group(1)
     data = sign_widget({"id": 555, "first_name": "Vali", "username": "vali"})
+    data["state"] = state
     r = client.get("/auth/telegram/", data)
     assert r.status_code == 302 and Customer.objects.filter(telegram_id=555).exists()
     assert client.session.get("source") != "telegram"
 
 
 def test_widget_bad_hash(client, db):
+    import re
+    state = re.search(r"state=([0-9a-f]+)", client.get("/login/").content.decode()).group(1)
     data = sign_widget({"id": 555, "first_name": "Vali"})
+    data["state"] = state
     data["id"] = "556"
     r = client.get("/auth/telegram/", data)
     assert r.status_code == 403

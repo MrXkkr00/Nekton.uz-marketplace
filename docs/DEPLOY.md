@@ -39,11 +39,21 @@ Ilovani qayta ishga tushirish: cPanel'da **Restart** yoki `touch tmp/restart.txt
    python manage.py set_menu_button --url https://nekton.uz/
    ```
 
+## Cron (guruhga yetmagan buyurtmalar)
+cPanel → **Cron Jobs** → har 5 daqiqada:
+```
+cd ~/nekton_web && ~/virtualenv/nekton_web/3.11/bin/python manage.py resend_unnotified
+```
+(virtualenv yo'li "Setup Python App" sahifasida ko'rsatiladi.) Telegram vaqtincha ishlamasa, buyurtma baribir saqlanadi va shu buyruq uni keyin guruhga yuboradi.
+
 ## 5. Tekshiruv
 - `curl -I https://nekton.uz/health/` → `200`.
 - Kompyuter, telefon va Telegram Mini App orqali bittadan test buyurtma: guruhga xabar tushadi, admin panelda (`/admin/`) ko'rinadi.
 - `NEKTONUZBEKISTAN10` promokodi 10% beradi, noto'g'ri kod rad etiladi.
 - Test buyurtmalarni admin panelda o'chiring.
+
+## Mahalliy ishlab chiqish
+`.env` ga `DEBUG=1` yozing, keyin `python manage.py migrate && python manage.py runserver`. Testlar: `pytest -q`.
 
 ## CSS
 `static/css/app.css` tayyor holda repoda. Shablonlarda yangi Tailwind klass qo'shilsa, dev kompyuterda qayta yig'ing:

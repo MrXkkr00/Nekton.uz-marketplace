@@ -1,7 +1,10 @@
+import secrets
+
 from django.conf import settings
 from django.http import HttpResponseForbidden, JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import translation
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from core.ui_text import t
@@ -14,19 +17,36 @@ def _set_lang(response, lang):
     return response
 
 
+LOGIN_STATE_KEY = "tg_login_state"
+
+
+def safe_next(request, url: str | None, default: str = "/profile/") -> str:
+    if url and url_has_allowed_host_and_scheme(url, {request.get_host()}, require_https=request.is_secure()):
+        return url
+    return default
+
+
 def login_page(request):
-    return render(request, "customers/login.html", {"bot_username": settings.TELEGRAM_BOT_USERNAME,
-                                                     "next": request.GET.get("next", "/profile/")})
+    # Per-session nonce: the widget callback is a GET, so without it anyone could log a victim
+    # into the attacker's account with the attacker's own signed Telegram data (login CSRF).
+    state = request.session.get(LOGIN_STATE_KEY) or secrets.token_hex(16)
+    request.session[LOGIN_STATE_KEY] = state
+    return render(request, "customers/login.html", {"bot_username": settings.TELEGRAM_BOT_USERNAME, "state": state,
+                                                     "next": safe_next(request, request.GET.get("next"))})
 
 
 def telegram_widget_callback(request):
+    expected = request.session.get(LOGIN_STATE_KEY)
+    if not expected or not secrets.compare_digest(expected, request.GET.get("state", "")):
+        return HttpResponseForbidden("Kirish so'rovi eskirgan, qaytadan urinib ko'ring")
     try:
         user = verify_login_widget(request.GET.dict(), settings.TELEGRAM_BOT_TOKEN)
     except InvalidTelegramData:
         return HttpResponseForbidden("Telegram ma'lumotlari tasdiqlanmadi")
+    del request.session[LOGIN_STATE_KEY]
+    nxt = safe_next(request, request.GET.get("next"))
     login_customer(request, upsert_from_telegram(user))
-    nxt = request.GET.get("next") or "/profile/"
-    return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else "/profile/")
+    return redirect(nxt)
 
 
 @require_POST

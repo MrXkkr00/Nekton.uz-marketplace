@@ -3,14 +3,18 @@ from pathlib import Path
 
 import dj_database_url
 
+from .env import load_env
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+# .env is read by every entry point (manage.py, Passenger); real environment variables win.
+load_env(os.environ.get("ENV_FILE", BASE_DIR / ".env"))
 
 
 def env_bool(name: str, default: bool = False) -> bool:
     return os.environ.get(name, str(int(default))).lower() in ("1", "true", "yes")
 
 
-DEBUG = env_bool("DEBUG", True)
+DEBUG = env_bool("DEBUG", False)
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or ("dev-insecure-key-change-me" if DEBUG else "")
 if not SECRET_KEY:
     from django.core.exceptions import ImproperlyConfigured
