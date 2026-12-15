@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% load ui money regions %}
+{% block title %}{% t "Buyurtmani rasmiylashtirish" %} — Nekton.uz{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">{% t "Buyurtmani rasmiylashtirish" %}</h1>
+{% if error %}<div class="card p-3 mb-3 text-red-600 text-sm">{{ error }}</div>{% endif %}
+{% if form.non_field_errors %}<div class="card p-3 mb-3 text-red-600 text-sm">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div class="grid md:grid-cols-[1fr_340px] gap-6 items-start">
+  <form id="checkout-form" method="post" class="card p-5 space-y-4" x-data="{ lat: '{{ form.lat.value|default_if_none:'' }}', lon: '{{ form.lon.value|default_if_none:'' }}', geo: '', sending: false }" @submit="sending = true">
+    {% csrf_token %}
+    <label class="block text-sm">{% t "Ism familiya" %}
+      <input class="input mt-1" name="full_name" required minlength="2" maxlength="100" value="{{ form.full_name.value|default_if_none:'' }}" autocomplete="name">
+      {% if form.full_name.errors %}<span class="text-red-600 text-xs">{{ form.full_name.errors|join:" " }}</span>{% endif %}
+    </label>
+    <label class="block text-sm">{% t "Telefon raqam" %}
+      <input class="input mt-1" name="phone" type="tel" required value="{{ form.phone.value|default_if_none:'' }}" placeholder="+998 90 123 45 67" autocomplete="tel">
+      {% if form.phone.errors %}<span class="text-red-600 text-xs">{{ form.phone.errors|join:" " }}</span>{% endif %}
+    </label>
+    <div class="text-sm">
+      <span>{% t "Promokod" %} <span class="muted">({% t "Ixtiyoriy" %})</span></span>
+      <div class="mt-1 flex gap-2">
+        <input class="input" name="promo_code" value="{{ form.promo_code.value|default_if_none:'' }}" autocomplete="off">
+        <button type="button" class="btn btn-outline shrink-0" hx-post="/checkout/promo/" hx-include="[name='promo_code']" hx-target="#promo-result" hx-swap="outerHTML">{% t "Qo'llash" %}</button>
+      </div>
+      <div id="promo-result"></div>
+    </div>
+    <label class="block text-sm">{% t "Viloyat" %}
+      <select class="input mt-1" name="region" required>
+        <option value="">{% t "Viloyatni tanlang" %}</option>
+        {% region_options as regions %}
+        {% for code, label in regions %}<option value="{{ code }}" {% if form.region.value == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      {% if form.region.errors %}<span class="text-red-600 text-xs">{{ form.region.errors|join:" " }}</span>{% endif %}
+    </label>
+    <label class="block text-sm">{% t "Aniq manzil" %}
+      <textarea class="input mt-1" name="address" rows="2" required minlength="5" maxlength="300" placeholder="{% t "Ko'cha, uy, mo'ljal" %}">{{ form.address.value|default_if_none:'' }}</textarea>
+      {% if form.address.errors %}<span class="text-red-600 text-xs">{{ form.address.errors|join:" " }}</span>{% endif %}
+    </label>
+    <div class="text-sm">
+      <input type="hidden" name="lat" :value="lat"><input type="hidden" name="lon" :value="lon">
+      <button type="button" class="btn btn-outline" @click="
+        geo = '…';
+        navigator.geolocation ? navigator.geolocation.getCurrentPosition(
+          p => { lat = p.coords.latitude.toFixed(6); lon = p.coords.longitude.toFixed(6); geo = 'ok' },
+          () => { geo = 'err' }, { enableHighAccuracy: true, timeout: 15000 }) : geo = 'err'">
+        📍 {% t "Joylashuvimni aniqlash" %}
+      </button>
+      <span x-show="geo === 'ok' || (lat && geo === '')" x-cloak class="ml-2 text-brand-700">✅ {% t "Joylashuv aniqlandi" %}</span>
+      <span x-show="geo === 'err'" x-cloak class="ml-2 text-red-600">{% t "Joylashuvni aniqlab bo'lmadi" %}</span>
+    </div>
+    <label class="block text-sm">{% t "Izoh" %} <span class="muted">({% t "Ixtiyoriy" %})</span>
+      <textarea class="input mt-1" name="comment" rows="2" maxlength="500">{{ form.comment.value|default_if_none:'' }}</textarea>
+    </label>
+    <p class="text-xs muted">{% t "To'lov buyurtma yetkazilganda operator bilan kelishiladi" %}</p>
+    <button type="submit" class="btn btn-primary w-full tg-hide" :disabled="sending">{% t "Buyurtmani tasdiqlash" %}</button>
+  </form>
+
+  <aside class="card p-5 space-y-3 md:sticky md:top-20">
+    <h2 class="font-semibold">{% t "Mahsulotlar" %}</h2>
+    {% for line in summary.lines %}
+      <div class="flex justify-between gap-3 text-sm {% if not line.available %}text-red-600 line-through{% endif %}">
+        <span>{{ line.product_name }} · {{ line.size }} × {{ line.quantity }}</span><span class="shrink-0">{{ line.line_total|usd }}</span>
+      </div>
+    {% endfor %}
+    <div class="border-t border-black/10 pt-3 flex justify-between font-bold"><span>{% t "Jami" %}</span><span>{{ summary.subtotal|usd }}</span></div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load ui money %}
+{% block title %}{% t "Buyurtma" %} №{{ order.number }} — Nekton.uz{% endblock %}
+{% block content %}
+<div class="card p-8 max-w-lg mx-auto text-center space-y-4">
+  <p class="text-5xl">✅</p>
+  <h1 class="text-xl font-bold">{% t "Buyurtmangiz qabul qilindi, operatorlarimiz siz bilan bog'lanishadi" %}</h1>
+  <p>{% t "Buyurtma raqami" %}: <b>№{{ order.number }}</b></p>
+  <p>{% t "Jami" %}: <b>{{ order.total_usd|usd }}</b>{% if order.discount_percent %} <span class="muted">(−{{ order.discount_percent }} %)</span>{% endif %}</p>
+  <div class="flex flex-col sm:flex-row gap-3 justify-center">
+    <a href="/orders/{{ order.number }}/" class="btn btn-outline">{% t "Buyurtmalarim" %}</a>
+    <a href="/" class="btn btn-primary">{% t "Katalog" %}</a>
+  </div>
+</div>
+{% endblock %}
