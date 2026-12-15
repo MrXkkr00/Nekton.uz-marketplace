@@ -21,8 +21,7 @@
     </form>
     <a href="/cart/" class="relative hidden md:inline-flex btn btn-outline !px-3 !py-1.5" aria-label="{% t "Savat" %}">
       🛒 <span class="text-sm">{% t "Savat" %}</span>
-      <span id="cart-badge" hx-get="/cart/badge/" hx-trigger="cartChanged from:body" hx-swap="outerHTML"
-            class="{% if not cart_count %}hidden {% endif %}min-w-5 h-5 px-1 rounded-full bg-brand-600 text-white text-xs grid place-items-center">{{ cart_count }}</span>
+      {% include "cart/_badge.html" %}
     </a>
     <a href="/profile/" class="hidden md:inline-flex text-sm muted">{% if current_customer %}{{ current_customer.full_name|default:"Profil"|truncatechars:16 }}{% else %}{% t "Kirish" %}{% endif %}</a>
   </div>

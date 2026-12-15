@@ -1,0 +1,49 @@
+{% load ui money %}
+<div id="cart-lines">
+{% if summary.lines %}
+  <div class="space-y-3">
+    {% for line in summary.lines %}
+      {% with img=line.item.variant.product.main_image %}
+      <div class="card p-3 flex gap-3 items-center {% if not line.available %}opacity-60{% endif %}">
+        <a href="/p/{{ line.item.variant.product.slug }}/" class="size-16 shrink-0 rounded-xl overflow-hidden bg-brand-50 grid place-items-center">
+          {% if img %}<img src="{{ img.thumb.url }}" alt="" class="w-full h-full object-cover">{% else %}🐦{% endif %}
+        </a>
+        <div class="flex-1 min-w-0">
+          <p class="font-medium leading-tight truncate">{{ line.product_name }}</p>
+          <p class="text-sm muted">{{ line.size }} · {{ line.price|usd }}</p>
+          {% if not line.available %}<p class="text-xs text-red-600">{% t "Bu mahsulot hozir mavjud emas, savatdan o'chiring" %}</p>{% endif %}
+        </div>
+        <div class="flex flex-col items-end gap-1">
+          <form class="flex items-center card !shadow-none" hx-post="/cart/item/{{ line.item.pk }}/" hx-target="#cart-lines" hx-swap="outerHTML">
+            <button name="quantity" value="{{ line.quantity|add:'-1' }}" class="px-3 py-1" aria-label="−">−</button>
+            <span class="w-6 text-center">{{ line.quantity }}</span>
+            <button name="quantity" value="{{ line.quantity|add:'1' }}" class="px-3 py-1" aria-label="+" {% if line.quantity >= 99 %}disabled{% endif %}>+</button>
+          </form>
+          <p class="font-semibold">{{ line.line_total|usd }}</p>
+          <form hx-post="/cart/item/{{ line.item.pk }}/" hx-target="#cart-lines" hx-swap="outerHTML">
+            <button name="quantity" value="0" class="text-xs text-red-600">{% t "O'chirish" %}</button>
+          </form>
+        </div>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+  <div class="card p-4 mt-4 flex items-center justify-between">
+    <span class="muted">{% t "Jami" %}</span>
+    <span class="text-xl font-bold">{{ summary.subtotal|usd }}</span>
+  </div>
+  <div class="mt-4 flex flex-col sm:flex-row gap-3">
+    <a href="/checkout/" class="btn btn-primary flex-1 {% if summary.has_unavailable %}pointer-events-none opacity-50{% endif %}">{% t "Buyurtma berish" %}</a>
+    <a href="/" class="btn btn-outline flex-1">{% t "Xaridni davom ettirish" %}</a>
+    <form hx-post="/cart/clear/" hx-target="#cart-lines" hx-swap="outerHTML" class="flex-1 flex">
+      <button class="btn btn-outline w-full text-red-600">{% t "Savatni tozalash" %}</button>
+    </form>
+  </div>
+{% else %}
+  <div class="card p-8 text-center space-y-4">
+    <p class="text-4xl">🛒</p>
+    <p class="muted">{% t "Savat bo'sh" %}</p>
+    <a href="/" class="btn btn-primary">{% t "Katalog" %}</a>
+  </div>
+{% endif %}
+</div>
