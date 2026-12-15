@@ -23,6 +23,7 @@ urlpatterns = [
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
     path("", include("pages.urls")),
     path("cart/", include("cart.urls")),
+    path("", include("customers.urls")),
     path("", include("catalog.urls")),
 ]
 
