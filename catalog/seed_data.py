@@ -23,6 +23,9 @@ def seed_catalog_if_empty(uz_file=SEED_UZ, ru_file=SEED_RU):
         return None
     report = run_import(uz_file, ru_file, dry_run=False)
     if report.ok:
+        from .models import Category
+        from .translations_en import fill_english
+        fill_english(Category, Product)
         log.info("Catalog seeded: %s categories, %s products", report.categories_created, report.products_created)
     else:
         log.error("Catalog seed failed: %s", report.errors)

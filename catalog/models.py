@@ -27,6 +27,7 @@ class VisibleQuerySet(models.QuerySet):
 class Category(models.Model):
     name_uz = models.CharField("Nomi (uz)", max_length=150)
     name_ru = models.CharField("Nomi (ru)", max_length=150, blank=True)
+    name_en = models.CharField("Nomi (en)", max_length=150, blank=True)
     slug = models.SlugField(max_length=170, unique=True, blank=True)
     image = models.ImageField("Rasm", upload_to="categories/", blank=True, null=True)
     position = models.PositiveIntegerField("Tartib", default=0)
@@ -55,8 +56,10 @@ class Category(models.Model):
 class Product(models.Model):
     name_uz = models.CharField("Nomi (uz)", max_length=200)
     name_ru = models.CharField("Nomi (ru)", max_length=200, blank=True)
+    name_en = models.CharField("Nomi (en)", max_length=200, blank=True)
     description_uz = models.TextField("Ta'rif (uz)", blank=True)
     description_ru = models.TextField("Ta'rif (ru)", blank=True)
+    description_en = models.TextField("Ta'rif (en)", blank=True)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     import_key = models.CharField(max_length=200, unique=True, null=True, blank=True, editable=False)
     color = models.CharField("Rang", max_length=7, blank=True,

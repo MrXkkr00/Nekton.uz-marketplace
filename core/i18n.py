@@ -1,9 +1,12 @@
 from django.utils.translation import get_language
 
 
+LANGS = ("uz", "ru", "en")
+
+
 def current_lang() -> str:
     lang = (get_language() or "uz")[:2]
-    return lang if lang in ("uz", "ru") else "uz"
+    return lang if lang in LANGS else "uz"
 
 
 def localized(obj, field: str, lang: str | None = None) -> str:

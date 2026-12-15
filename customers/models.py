@@ -6,7 +6,7 @@ class Customer(models.Model):
     phone = models.CharField("Telefon", max_length=20, unique=True, null=True, blank=True)
     telegram_id = models.BigIntegerField("Telegram ID", unique=True, null=True, blank=True)
     username = models.CharField("Telegram username", max_length=100, blank=True)
-    language = models.CharField("Til", max_length=2, default="uz", choices=[("uz", "O'zbekcha"), ("ru", "Русский")])
+    language = models.CharField("Til", max_length=2, default="uz", choices=[("uz", "O'zbekcha"), ("ru", "Русский"), ("en", "English")])
     created_at = models.DateTimeField("Ro'yxatdan o'tgan", auto_now_add=True)
 
     class Meta:

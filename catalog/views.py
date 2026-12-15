@@ -99,7 +99,8 @@ def search(request):
     if not too_short:
         products = storefront_products().filter(
             Q(name_uz__icontains=q) | Q(name_ru__icontains=q)
-            | Q(description_uz__icontains=q) | Q(description_ru__icontains=q)
+            | Q(name_en__icontains=q)
+            | Q(description_uz__icontains=q) | Q(description_ru__icontains=q) | Q(description_en__icontains=q)
         ).distinct()
     sort = _sort_param(request)
     return render(request, "catalog/search.html", {

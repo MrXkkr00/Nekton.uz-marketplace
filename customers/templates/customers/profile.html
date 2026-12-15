@@ -14,6 +14,7 @@
         <select class="input" name="language">
           <option value="uz" {% if customer.language == "uz" %}selected{% endif %}>O'zbekcha</option>
           <option value="ru" {% if customer.language == "ru" %}selected{% endif %}>Русский</option>
+          <option value="en" {% if customer.language == "en" %}selected{% endif %}>English</option>
         </select>
       </label>
       <button class="btn btn-primary btn-lg btn-block">{% t "Saqlash" %}</button>

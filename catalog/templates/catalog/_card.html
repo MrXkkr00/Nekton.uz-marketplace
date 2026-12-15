@@ -11,7 +11,7 @@
   </a>
   <div class="card-body">
     {% if price is not None %}
-      <p class="card-price">{% if product.has_size_choice and lang == "ru" %}<span class="from">{% t "dan boshlab" %}</span>{% endif %}<span class="price">{{ price|usd }}</span>{% if product.has_size_choice and lang != "ru" %}<span class="from">dan</span>{% endif %}</p>
+      <p class="card-price">{% if product.has_size_choice and lang != "uz" %}<span class="from">{% t "dan boshlab" %}</span>{% endif %}<span class="price">{{ price|usd }}</span>{% if product.has_size_choice and lang == "uz" %}<span class="from">dan</span>{% endif %}</p>
     {% endif %}
     <a href="/p/{{ product.slug }}/" class="card-name">{{ product|loc:'name' }}</a>
     <p class="card-sizes">{% for v in product.variants.all %}{{ v.size }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>

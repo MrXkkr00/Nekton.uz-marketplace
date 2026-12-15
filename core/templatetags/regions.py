@@ -9,7 +9,7 @@ register = template.Library()
 @register.simple_tag
 def region_options():
     lang = current_lang()
-    return [(code, ru if lang == "ru" else uz) for code, uz, ru in REGIONS]
+    return [(code, region_label(code, lang)) for code, _uz, _ru in REGIONS]
 
 
 @register.filter

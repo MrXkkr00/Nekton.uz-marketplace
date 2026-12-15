@@ -74,7 +74,7 @@ def profile(request):
     error = None
     if request.method == "POST":
         name = (request.POST.get("full_name") or "").strip()[:150]
-        lang = request.POST.get("language") if request.POST.get("language") in ("uz", "ru") else customer.language
+        lang = request.POST.get("language") if request.POST.get("language") in ("uz", "ru", "en") else customer.language
         raw_phone = (request.POST.get("phone") or "").strip()
         if raw_phone:
             try:

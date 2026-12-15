@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <h1 class="h1">{% if q %}«{{ q }}»{% else %}{% t "Qidiruv natijalari" %}{% endif %}</h1>
-  {% if not too_short %}<span class="count">{{ products|length }} {% t "ta mahsulot" %}</span>{% endif %}
+  {% if not too_short %}<span class="count">{{ products|length|products_count }}</span>{% endif %}
 </div>
 {% if too_short %}
   <div class="panel empty">

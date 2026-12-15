@@ -52,7 +52,7 @@ def test_every_template_string_has_russian():
     import re
     from pathlib import Path
 
-    from core.ui_text import RU
+    from core.ui_text import EN, RU
 
     root = Path(__file__).resolve().parent.parent
     missing = set()
@@ -62,4 +62,17 @@ def test_every_template_string_has_russian():
         for s in re.findall(r'{%\s*t\s+"([^"]+)"', f.read_text()):
             if s not in RU:
                 missing.add(s)
+            if s not in EN:
+                missing.add(f"EN: {s}")
     assert not missing, sorted(missing)
+
+
+def test_every_russian_string_has_english():
+    from core.ui_text import EN, RU
+    assert not sorted(set(RU) - set(EN))
+
+
+def test_language_switch_to_en(client, db):
+    client.post("/i18n/setlang/", {"language": "en", "next": "/contact/"})
+    html = client.get("/contact/").content.decode()
+    assert "Contacts" in html and 'lang="en"' in html

@@ -9,8 +9,8 @@ from .models import SiteSettings
 class SiteSettingsAdmin(ModelAdmin):
     fieldsets = [
         ("Kontaktlar", {"fields": ["phone", "telegram_username"]}),
-        ("Sahifalar", {"fields": ["dealers_text_uz", "dealers_text_ru", "about_text_uz", "about_text_ru"]}),
-        ("Banner", {"fields": ["banner_active", "banner_image", "banner_text_uz", "banner_text_ru", "banner_url"]}),
+        ("Sahifalar", {"fields": ["dealers_text_uz", "dealers_text_ru", "dealers_text_en", "about_text_uz", "about_text_ru", "about_text_en"]}),
+        ("Banner", {"fields": ["banner_active", "banner_image", "banner_text_uz", "banner_text_ru", "banner_text_en", "banner_url"]}),
         ("Telegram", {"fields": ["telegram_group_id"]}),
     ]
 

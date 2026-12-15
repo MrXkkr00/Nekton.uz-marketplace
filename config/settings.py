@@ -88,7 +88,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "uz"
-LANGUAGES = [("uz", "O'zbekcha"), ("ru", "Русский")]
+LANGUAGES = [("uz", "O'zbekcha"), ("ru", "Русский"), ("en", "English")]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Asia/Tashkent"
 USE_I18N = True
@@ -132,6 +132,7 @@ UNFOLD = {
     "SITE_DROPDOWN": [
         {"icon": "download", "title": "Mahsulotlar Excel (uz)", "link": "/admin/export/uz/"},
         {"icon": "download", "title": "Mahsulotlar Excel (ru)", "link": "/admin/export/ru/"},
+        {"icon": "download", "title": "Mahsulotlar Excel (en)", "link": "/admin/export/en/"},
         {"icon": "bar_chart", "title": "Statistika", "link": "/admin/stats/"},
         {"icon": "open_in_new", "title": "Saytni ochish", "link": "/"},
     ],

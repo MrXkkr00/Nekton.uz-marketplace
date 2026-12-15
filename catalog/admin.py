@@ -10,9 +10,9 @@ from .models import Category, Product, ProductImage, ProductVariant
 
 @admin.register(Category)
 class CategoryAdmin(ModelAdmin):
-    list_display = ["name_uz", "name_ru", "position", "is_active", "product_count"]
+    list_display = ["name_uz", "name_ru", "name_en", "position", "is_active", "product_count"]
     list_editable = ["position", "is_active"]
-    search_fields = ["name_uz", "name_ru"]
+    search_fields = ["name_uz", "name_ru", "name_en"]
     readonly_fields = ["slug"]
 
     def get_queryset(self, request):
@@ -59,10 +59,10 @@ class ProductAdmin(ModelAdmin):
     list_display = ["thumb", "name_uz", "category_list", "variant_count", "price_range", "is_active"]
     list_display_links = ["thumb", "name_uz"]
     list_filter = ["is_active", "categories"]
-    search_fields = ["name_uz", "name_ru"]
+    search_fields = ["name_uz", "name_ru", "name_en"]
     filter_horizontal = ["categories"]
     readonly_fields = ["slug"]
-    fields = ["name_uz", "name_ru", "description_uz", "description_ru", "categories", "color", "short_label",
+    fields = ["name_uz", "name_ru", "name_en", "description_uz", "description_ru", "description_en", "categories", "color", "short_label",
               "is_active", "slug"]
     inlines = [VariantInline, ImageInline]
     actions = ["duplicate_products", "hide_products", "show_products", "add_to_category"]
@@ -105,6 +105,7 @@ class ProductAdmin(ModelAdmin):
             variants, cats = list(p.variants.all()), list(p.categories.all())
             copy = Product.objects.create(
                 name_uz=f"{p.name_uz} (nusxa)", name_ru=f"{p.name_ru} (копия)" if p.name_ru else "",
+                name_en=f"{p.name_en} (copy)" if p.name_en else "", description_en=p.description_en,
                 description_uz=p.description_uz, description_ru=p.description_ru, is_active=False,
             )
             copy.categories.set(cats)

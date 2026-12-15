@@ -15,14 +15,15 @@
       <input id="q" name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="{% t "Mahsulot qidirish..." %}" autocomplete="off" enterkeyhint="search">
       <button type="submit" aria-label="{% t "Qidirish" %}">{% include "partials/icon.html" with i="search" cls="ic-sm" %}</button>
     </form>
-    <form action="{% url 'set_language' %}" method="post" aria-label="{% t "Tilni tanlash" %}">
+    <form action="{% url 'set_language' %}" method="post" class="lang" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      {% if lang == "ru" %}
-        <button name="language" value="uz" class="lang-btn" title="O'zbekcha">UZ</button>
-      {% else %}
-        <button name="language" value="ru" class="lang-btn" title="Русский">RU</button>
-      {% endif %}
+      <button type="button" class="lang-btn" @click="open = !open" :aria-expanded="open" aria-haspopup="true" aria-label="{% t "Tilni tanlash" %}">{{ lang|upper }}</button>
+      <div class="lang-menu" x-show="open" x-cloak x-transition.opacity role="menu">
+        <button name="language" value="uz" role="menuitem" {% if lang == "uz" %}class="is-active" aria-current="true"{% endif %}><b>UZ</b>O'zbekcha</button>
+        <button name="language" value="ru" role="menuitem" {% if lang == "ru" %}class="is-active" aria-current="true"{% endif %}><b>RU</b>Русский</button>
+        <button name="language" value="en" role="menuitem" {% if lang == "en" %}class="is-active" aria-current="true"{% endif %}><b>EN</b>English</button>
+      </div>
     </form>
     <nav class="header-actions" aria-label="{% t "Kabinet" %}">
       <a href="/orders/" class="h-action">{% include "partials/icon.html" with i="box" %}{% t "Buyurtmalar" %}</a>
