@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-3">
+{% for title, s in blocks %}
+  <div class="border rounded p-4 flex flex-col gap-3">
+    <h3 class="font-semibold text-lg">{{ title }}</h3>
+    <p>Buyurtmalar: <b>{{ s.count }}</b> · Summa: <b>{{ s.total }} $</b></p>
+    <div><p class="font-semibold">Eng ko'p sotilgan</p>
+      <ol class="list-decimal pl-6">{% for name, qty in s.top_products %}<li>{{ name }} — {{ qty }} ta</li>{% empty %}<li class="list-none">—</li>{% endfor %}</ol></div>
+    <div><p class="font-semibold">Viloyatlar</p>
+      <table class="w-full text-sm">{% for name, n, total in s.by_region %}<tr><td>{{ name }}</td><td>{{ n }}</td><td>{{ total }} $</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div>
+  </div>
+{% endfor %}
+</div>
+<p class="mt-4 text-sm opacity-70">Bekor qilingan buyurtmalar hisobga olinmaydi.</p>
+{% endblock %}
