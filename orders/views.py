@@ -82,3 +82,41 @@ def get_visible_order(request, number: str) -> Order:
 
 def success(request, number):
     return render(request, "orders/success.html", {"order": get_visible_order(request, number)})
+
+
+def order_list(request):
+    customer = get_current_customer(request)
+    qs = Order.objects.none()
+    if customer is not None:
+        qs = Order.objects.filter(customer=customer)
+    guest_ids = request.session.get(GUEST_ORDERS_KEY, [])
+    if guest_ids:
+        qs = qs | Order.objects.filter(pk__in=guest_ids)
+    return render(request, "orders/list.html", {"orders": qs.order_by("-created_at")[:100]})
+
+
+def order_detail(request, number):
+    order = get_visible_order(request, number)
+    return render(request, "orders/detail.html", {"order": order, "items": order.items.all()})
+
+
+@require_POST
+def reorder(request, number):
+    from django.contrib import messages
+
+    from cart.services import CartError, add_item
+
+    order = get_visible_order(request, number)
+    cart = get_cart(request, create=True)
+    skipped = 0
+    for item in order.items.all():
+        if item.variant_id is None:
+            skipped += 1
+            continue
+        try:
+            add_item(cart, item.variant_id, item.quantity)
+        except CartError:
+            skipped += 1
+    if skipped:
+        messages.warning(request, f"{skipped} {t('ta mahsulot hozir mavjud emas')}")
+    return redirect("cart:detail")

@@ -110,3 +110,8 @@ def t(text: str, lang: str | None = None) -> str:
     if lang == "ru":
         return RU.get(text, text)
     return text
+
+RU.update({
+    "ta mahsulot hozir mavjud emas": "товар(а) сейчас нет в наличии",
+    "Savatga qo'shildi": "Добавлено в корзину",
+})
