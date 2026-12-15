@@ -17,6 +17,7 @@ urlpatterns = [
     path("admin/import/", import_view, name="admin_import"),
     path("admin/import/export/<str:lang>/", export_view, name="admin_export"),
     path("admin/", admin.site.urls),
+    path("", include("pages.urls")),
 ]
 
 if settings.DEBUG:

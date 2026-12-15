@@ -1,0 +1,29 @@
+{% load ui %}
+<header class="sticky top-0 z-30 border-b border-black/5" style="background: var(--bg)">
+  <div class="mx-auto max-w-6xl px-3 sm:px-4 h-14 flex items-center gap-3">
+    <a href="/" class="flex items-center gap-2 font-bold text-lg text-brand-700 shrink-0">
+      <span class="inline-grid place-items-center size-8 rounded-lg bg-brand-600 text-white text-sm">N</span>
+      <span class="hidden sm:inline">Nekton.uz</span>
+    </a>
+    <form action="/search/" method="get" class="flex-1" role="search">
+      <label class="sr-only" for="q">{% t "Qidirish" %}</label>
+      <input id="q" name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="{% t "Mahsulot qidirish..." %}"
+             class="input !py-2 text-sm">
+    </form>
+    <form action="{% url 'set_language' %}" method="post" class="shrink-0" aria-label="{% t "Tilni tanlash" %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% if lang == "ru" %}
+        <button name="language" value="uz" class="btn btn-outline !px-2.5 !py-1.5 text-sm">UZ</button>
+      {% else %}
+        <button name="language" value="ru" class="btn btn-outline !px-2.5 !py-1.5 text-sm">RU</button>
+      {% endif %}
+    </form>
+    <a href="/cart/" class="relative hidden md:inline-flex btn btn-outline !px-3 !py-1.5" aria-label="{% t "Savat" %}">
+      🛒 <span class="text-sm">{% t "Savat" %}</span>
+      <span id="cart-badge" hx-get="/cart/badge/" hx-trigger="cartChanged from:body" hx-swap="outerHTML"
+            class="{% if not cart_count %}hidden {% endif %}min-w-5 h-5 px-1 rounded-full bg-brand-600 text-white text-xs grid place-items-center">{{ cart_count }}</span>
+    </a>
+    <a href="/profile/" class="hidden md:inline-flex text-sm muted">{% if current_customer %}{{ current_customer.full_name|default:"Profil"|truncatechars:16 }}{% else %}{% t "Kirish" %}{% endif %}</a>
+  </div>
+</header>
