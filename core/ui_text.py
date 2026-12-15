@@ -46,6 +46,7 @@ RU.update({
     "Kamida 2 ta harf kiriting": "Введите минимум 2 буквы",
     "Bu guruhda hozircha mahsulot yo'q": "В этой категории пока нет товаров",
     "Ta'rif": "Описание",
+    "Ta'rif tez orada qo'shiladi": "Описание скоро появится",
     "Bosh sahifa": "Главная",
     "dan boshlab": "от",
     # cart

@@ -94,6 +94,8 @@ MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 90
 
+CATALOG_SEED_ON_MIGRATE = env_bool("CATALOG_SEED_ON_MIGRATE", True)
+
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "")
 TELEGRAM_GROUP_ID = os.environ.get("TELEGRAM_GROUP_ID", "")
@@ -119,7 +121,8 @@ UNFOLD = {
     "SITE_SYMBOL": "storefront",
     "SHOW_HISTORY": True,
     "SITE_DROPDOWN": [
-        {"icon": "upload_file", "title": "Excel import / eksport", "link": "/admin/import/"},
+        {"icon": "download", "title": "Mahsulotlar Excel (uz)", "link": "/admin/export/uz/"},
+        {"icon": "download", "title": "Mahsulotlar Excel (ru)", "link": "/admin/export/ru/"},
         {"icon": "bar_chart", "title": "Statistika", "link": "/admin/stats/"},
         {"icon": "open_in_new", "title": "Saytni ochish", "link": "/"},
     ],

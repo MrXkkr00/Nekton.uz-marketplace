@@ -12,7 +12,7 @@
       {% for img in images %}
         <img src="{{ img.image.url }}" alt="{{ product|loc:'name' }}" x-show="i === {{ forloop.counter0 }}" {% if not forloop.first %}x-cloak loading="lazy"{% endif %} class="w-full h-full object-contain">
       {% empty %}
-        <div class="w-full h-full grid place-items-center text-7xl text-brand-600/60">🐦</div>
+        <div class="w-full h-full grid place-items-center">{% include "catalog/_jar.html" %}</div>
       {% endfor %}
     </div>
     {% if images|length > 1 %}
@@ -61,12 +61,14 @@
       </div>
     </form>
 
-    {% if product.description %}
-      <div class="card p-4">
-        <h2 class="font-semibold mb-2">{% t "Ta'rif" %}</h2>
+    <div class="card p-4">
+      <h2 class="font-semibold mb-2">{% t "Ta'rif" %}</h2>
+      {% if product.description %}
         <div class="text-sm leading-relaxed whitespace-pre-line">{{ product|loc:'description' }}</div>
-      </div>
-    {% endif %}
+      {% else %}
+        <p class="text-sm muted">{% t "Ta'rif tez orada qo'shiladi" %}</p>
+      {% endif %}
+    </div>
   </div>
 </div>
 {% endblock %}

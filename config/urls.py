@@ -8,7 +8,7 @@ from django.contrib.sitemaps.views import sitemap
 
 from catalog.sitemaps import sitemaps
 from orders.admin import stats_view
-from importer.admin_views import export_view, import_view
+from importer.admin_views import export_view
 
 
 def health(request):
@@ -19,8 +19,7 @@ urlpatterns = [
     path("health/", health),
     path("i18n/", include("django.conf.urls.i18n")),
     path("admin/stats/", stats_view, name="admin_stats"),
-    path("admin/import/", import_view, name="admin_import"),
-    path("admin/import/export/<str:lang>/", export_view, name="admin_export"),
+    path("admin/export/<str:lang>/", export_view, name="admin_export"),
     path("admin/", admin.site.urls),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
     path("", include("pages.urls")),

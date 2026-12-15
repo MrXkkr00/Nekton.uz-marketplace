@@ -56,3 +56,10 @@ def product_factory(db):
         return p
 
     return make
+
+
+def pytest_configure(config):
+    from django.conf import settings
+
+    # Test databases start empty; tests seed explicitly via seed_catalog_if_empty().
+    settings.CATALOG_SEED_ON_MIGRATE = False

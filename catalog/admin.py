@@ -42,19 +42,28 @@ class ImageInline(TabularInline):
         return ""
 
 
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = "__all__"
+        widgets = {"color": forms.TextInput(attrs={"type": "color"})}
+
+
 class CategoryChoiceForm(forms.Form):
     category = forms.ModelChoiceField(queryset=Category.objects.all(), label="Guruh")
 
 
 @admin.register(Product)
 class ProductAdmin(ModelAdmin):
+    form = ProductForm
     list_display = ["thumb", "name_uz", "category_list", "variant_count", "price_range", "is_active"]
     list_display_links = ["thumb", "name_uz"]
     list_filter = ["is_active", "categories"]
     search_fields = ["name_uz", "name_ru"]
     filter_horizontal = ["categories"]
     readonly_fields = ["slug"]
-    fields = ["name_uz", "name_ru", "description_uz", "description_ru", "categories", "is_active", "slug"]
+    fields = ["name_uz", "name_ru", "description_uz", "description_ru", "categories", "color", "short_label",
+              "is_active", "slug"]
     inlines = [VariantInline, ImageInline]
     actions = ["duplicate_products", "hide_products", "show_products", "add_to_category"]
 
@@ -71,7 +80,9 @@ class ProductAdmin(ModelAdmin):
         img = obj.main_image()
         if img and img.thumb:
             return format_html('<img src="{}" style="height:40px;border-radius:6px">', img.thumb.url)
-        return "—"
+        color, label = obj.jar
+        return format_html('<span style="display:inline-grid;place-items:center;width:40px;height:40px;border-radius:6px;'
+                           'background:{};color:#fff;font-weight:700;font-size:12px">{}</span>', color, label)
 
     @admin.display(description="Guruhlar")
     def category_list(self, obj):

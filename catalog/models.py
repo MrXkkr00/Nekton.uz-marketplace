@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.text import slugify
 
 from core.i18n import localized
+from .defaults import defaults_for
 from .images import to_webp, webp_name
 
 MAIN_MAX_SIDE = 1200
@@ -58,6 +59,9 @@ class Product(models.Model):
     description_ru = models.TextField("Ta'rif (ru)", blank=True)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     import_key = models.CharField(max_length=200, unique=True, null=True, blank=True, editable=False)
+    color = models.CharField("Rang", max_length=7, blank=True,
+                             help_text="#RRGGBB. Rasm yo'q bo'lsa bankacha shu rangda chiziladi")
+    short_label = models.CharField("Qisqa belgi", max_length=4, blank=True, help_text="Masalan: MSA, C+")
     is_active = models.BooleanField("Faol", default=True)
     categories = models.ManyToManyField(Category, related_name="products", blank=True, verbose_name="Guruhlar")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -83,7 +87,16 @@ class Product(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = unique_slug(Product, self.name_uz, self.pk)
+        if not self.color or not self.short_label:
+            color, label = defaults_for(self.import_key, self.name_uz)
+            self.color = self.color or color
+            self.short_label = self.short_label or label
         super().save(*args, **kwargs)
+
+    @property
+    def jar(self) -> tuple[str, str]:
+        color, label = defaults_for(self.import_key, self.name_uz)
+        return self.color or color, self.short_label or label
 
     def min_price(self):
         # Works on prefetched variants without extra queries.
