@@ -26,3 +26,13 @@ def test_regions():
     assert len(REGIONS) == 13
     assert region_label("toshkent", "ru") == "Ташкент"
     assert region_label("toshkent", "uz") == "Toshkent"
+
+
+def test_production_refuses_default_secret_key():
+    import os
+    import subprocess
+    import sys
+    env = {**os.environ, "DEBUG": "0", "DJANGO_SECRET_KEY": ""}
+    r = subprocess.run([sys.executable, "manage.py", "check"], env=env, capture_output=True, text=True,
+                       cwd=os.path.dirname(os.path.dirname(__file__)))
+    assert r.returncode != 0 and "DJANGO_SECRET_KEY" in r.stderr
