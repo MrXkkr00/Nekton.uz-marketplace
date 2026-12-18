@@ -10,11 +10,11 @@ from .models import Customer
 
 @admin.register(Customer)
 class CustomerAdmin(ModelAdmin):
-    list_display = ["full_name", "phone", "username", "created_at", "order_count", "order_sum"]
+    list_display = ["full_name", "phone", "username", "created_at", "order_count", "order_sum", "bot_started", "bot_blocked"]
     search_fields = ["full_name", "phone", "username"]
-    list_filter = ["language"]
-    readonly_fields = ["telegram_id", "created_at", "orders_list"]
-    fields = ["full_name", "phone", "username", "telegram_id", "language", "created_at", "orders_list"]
+    list_filter = ["language", "bot_started", "bot_blocked"]
+    readonly_fields = ["telegram_id", "created_at", "orders_list", "bot_started", "bot_blocked"]
+    fields = ["full_name", "phone", "username", "telegram_id", "language", "bot_started", "bot_blocked", "created_at", "orders_list"]
     actions = ["export_customers_xlsx"]
 
     def get_queryset(self, request):

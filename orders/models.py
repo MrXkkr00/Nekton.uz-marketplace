@@ -45,7 +45,7 @@ class Order(models.Model):
                                  related_name="orders", verbose_name="Mijoz")
     full_name = models.CharField("Ism familiya", max_length=150)
     phone = models.CharField("Telefon", max_length=20)
-    region = models.CharField("Viloyat", max_length=30, choices=REGION_CHOICES)
+    region = models.CharField("Viloyat", max_length=30, choices=REGION_CHOICES, blank=True)
     address = models.CharField("Manzil", max_length=300)
     lat = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     lon = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)

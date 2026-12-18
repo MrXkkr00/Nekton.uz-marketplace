@@ -15,7 +15,12 @@ def upsert_from_telegram(user: dict) -> Customer:
     customer, created = Customer.objects.get_or_create(
         telegram_id=tg_id, defaults={"full_name": name, "username": user.get("username") or "", "language": lang}
     )
-    if not created:
+    if created:
+        from django.db import transaction
+        from tgbot.notify import notify_group_new_customer
+
+        transaction.on_commit(lambda: notify_group_new_customer(customer.pk, "sayt / Mini App"))
+    else:
         changed = False
         if user.get("username") and customer.username != user["username"]:
             customer.username = user["username"]

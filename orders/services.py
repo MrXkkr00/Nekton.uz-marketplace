@@ -23,6 +23,7 @@ def _customer_for_guest(phone: str, name: str) -> Customer | None:
 
 
 def place_order(*, cart: Cart, customer: Customer | None, data: dict, source: str) -> Order:
+    from tgbot.notify import notify_customer_order_created
     from .telegram import notify_new_order
 
     with transaction.atomic():
@@ -64,4 +65,5 @@ def place_order(*, cart: Cart, customer: Customer | None, data: dict, source: st
         cart.items.all().delete()
         order_id = order.id
         transaction.on_commit(lambda: notify_new_order(order_id))
+        transaction.on_commit(lambda: notify_customer_order_created(order_id))
     return order

@@ -1,7 +1,6 @@
 import logging
 from html import escape
 
-import requests
 from django.conf import settings
 from django.utils import timezone
 
@@ -9,7 +8,6 @@ from core.regions import region_label
 from .models import Order
 
 log = logging.getLogger(__name__)
-API = "https://api.telegram.org/bot{token}/{method}"
 
 
 def _money(value) -> str:
@@ -46,15 +44,15 @@ def format_order_message(order: Order) -> str:
 
 
 def _group_id() -> str:
-    from pages.models import SiteSettings
+    from tgbot.notify import group_id
 
-    return SiteSettings.load().telegram_group_id.strip() or settings.TELEGRAM_GROUP_ID
+    return group_id()
 
 
 def _call(method: str, payload: dict) -> None:
-    resp = requests.post(API.format(token=settings.TELEGRAM_BOT_TOKEN, method=method), json=payload, timeout=(3, 5))
-    if resp.status_code != 200 or not resp.json().get("ok"):
-        raise RuntimeError(f"Telegram {method} failed: {resp.status_code} {resp.text[:200]}")
+    from tgbot.api import call
+
+    call(method, payload, timeout=(3, 5))
 
 
 def notify_new_order(order_id: int) -> bool:
@@ -66,7 +64,14 @@ def notify_new_order(order_id: int) -> bool:
         chat_id = _group_id()
         if not chat_id:
             raise RuntimeError("Telegram group id is not set")
-        _call("sendMessage", {"chat_id": chat_id, "text": format_order_message(order), "parse_mode": "HTML"})
+        reply_markup = None
+        if settings.SITE_URL:
+            admin_url = settings.SITE_URL.rstrip("/") + f"/admin/orders/order/{order.pk}/change/"
+            reply_markup = {"inline_keyboard": [[{"text": "⚙️ Admin panelda ochish", "url": admin_url}]]}
+        payload = {"chat_id": chat_id, "text": format_order_message(order), "parse_mode": "HTML"}
+        if reply_markup and admin_url.startswith("https://"):
+            payload["reply_markup"] = reply_markup
+        _call("sendMessage", payload)
         if order.lat is not None and order.lon is not None:
             _call("sendLocation", {"chat_id": chat_id, "latitude": float(order.lat), "longitude": float(order.lon)})
         Order.objects.filter(pk=order_id).update(telegram_notified=True)

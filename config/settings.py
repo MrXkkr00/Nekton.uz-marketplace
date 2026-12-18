@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "orders",
     "pages",
     "cart",
+    "tgbot",
 ]
 
 MIDDLEWARE = [
@@ -75,12 +76,20 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+if os.environ.get("DATABASE_URL", "").startswith("mysql"):
+    # Pure-Python MySQL driver: nothing to compile on shared hosting.
+    import pymysql
+
+    pymysql.install_as_MySQLdb()
+
 DATABASES = {
     "default": dj_database_url.config(
         default=os.environ.get("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
         conn_max_age=60,
     )
 }
+if DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
+    DATABASES["default"].setdefault("OPTIONS", {}).update({"charset": "utf8mb4", "init_command": "SET sql_mode='STRICT_TRANS_TABLES'"})
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -108,6 +117,11 @@ CATALOG_SEED_ON_MIGRATE = env_bool("CATALOG_SEED_ON_MIGRATE", True)
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_BOT_USERNAME = os.environ.get("TELEGRAM_BOT_USERNAME", "")
 TELEGRAM_GROUP_ID = os.environ.get("TELEGRAM_GROUP_ID", "")
+TELEGRAM_WEBHOOK_SECRET = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
+# Public https address of the site: Mini App buttons, webhook, admin links in Telegram messages.
+SITE_URL = os.environ.get("SITE_URL", "https://nekton.uz").rstrip("/")
+# Serve uploaded photos through Django (simple on cPanel; no public_html symlink needed).
+SERVE_MEDIA = env_bool("SERVE_MEDIA", True)
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
@@ -118,11 +132,21 @@ if not DEBUG:
     SESSION_COOKIE_SAMESITE = "None"
     CSRF_COOKIE_SAMESITE = "None"
 
+LOG_FILE = os.environ.get("LOG_FILE", "")
 LOGGING = {
     "version": 1,
+    "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "INFO"},
 }
+if LOG_FILE:
+    try:
+        Path(LOG_FILE).parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    LOGGING["handlers"]["file"] = {"class": "logging.handlers.RotatingFileHandler", "filename": LOG_FILE,
+                                   "maxBytes": 2_000_000, "backupCount": 3, "encoding": "utf-8"}
+    LOGGING["root"]["handlers"] = ["file"]
 
 UNFOLD = {
     "SITE_TITLE": "Nekton.uz admin",
@@ -134,6 +158,7 @@ UNFOLD = {
         {"icon": "download", "title": "Mahsulotlar Excel (ru)", "link": "/admin/export/ru/"},
         {"icon": "download", "title": "Mahsulotlar Excel (en)", "link": "/admin/export/en/"},
         {"icon": "bar_chart", "title": "Statistika", "link": "/admin/stats/"},
+        {"icon": "campaign", "title": "Reklama yuborish", "link": "/admin/tgbot/broadcast/"},
         {"icon": "open_in_new", "title": "Saytni ochish", "link": "/"},
     ],
 }

@@ -11,7 +11,7 @@ class SiteSettingsAdmin(ModelAdmin):
         ("Kontaktlar", {"fields": ["phone", "telegram_username"]}),
         ("Sahifalar", {"fields": ["dealers_text_uz", "dealers_text_ru", "dealers_text_en", "about_text_uz", "about_text_ru", "about_text_en"]}),
         ("Banner", {"fields": ["banner_active", "banner_image", "banner_text_uz", "banner_text_ru", "banner_text_en", "banner_url"]}),
-        ("Telegram", {"fields": ["telegram_group_id"]}),
+        ("Telegram", {"fields": ["telegram_group_id", "notify_customer_status", "notify_new_customers"]}),
     ]
 
     def has_add_permission(self, request):

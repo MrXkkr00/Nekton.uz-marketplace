@@ -1,11 +1,10 @@
-Django>=5.1,<6
+# Production (cPanel). Django 5.2 LTS: Python 3.10+, PostgreSQL 14+ / MySQL 8 / MariaDB 10.5+
+Django>=5.2,<5.3
 psycopg[binary]>=3.2
+PyMySQL>=1.1
 dj-database-url>=2.2
 django-unfold>=0.40
 Pillow>=10.4
 openpyxl>=3.1
 requests>=2.32
 whitenoise>=6.7
-pytest>=8
-pytest-django>=4.9
-requests-mock>=1.12

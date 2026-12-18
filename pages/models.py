@@ -20,6 +20,12 @@ class SiteSettings(models.Model):
     banner_url = models.CharField("Banner havolasi", max_length=300, blank=True)
     telegram_group_id = models.CharField("Buyurtmalar guruhi ID", max_length=40, blank=True,
                                          help_text="Bo'sh bo'lsa TELEGRAM_GROUP_ID muhit o'zgaruvchisi ishlatiladi")
+    notify_customer_status = models.BooleanField(
+        "Mijozga buyurtma holatini Telegramda yuborish", default=True,
+        help_text="Buyurtma qabul qilinganda va holati o'zgarganda mijozga bot orqali xabar boradi")
+    notify_new_customers = models.BooleanField(
+        "Yangi mijoz haqida guruhga xabar", default=True,
+        help_text="Botni yoki saytni birinchi marta ochgan mijoz haqida buyurtmalar guruhiga qisqa xabar")
 
     class Meta:
         verbose_name = "Sayt sozlamalari"

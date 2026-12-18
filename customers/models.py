@@ -7,6 +7,9 @@ class Customer(models.Model):
     telegram_id = models.BigIntegerField("Telegram ID", unique=True, null=True, blank=True)
     username = models.CharField("Telegram username", max_length=100, blank=True)
     language = models.CharField("Til", max_length=2, default="uz", choices=[("uz", "O'zbekcha"), ("ru", "Русский"), ("en", "English")])
+    bot_started = models.BooleanField("Botni ishga tushirgan", default=False,
+                                      help_text="Bot bu mijozga xabar yubora oladi")
+    bot_blocked = models.BooleanField("Botni bloklagan", default=False)
     created_at = models.DateTimeField("Ro'yxatdan o'tgan", auto_now_add=True)
 
     class Meta:
