@@ -20,6 +20,20 @@
       <button class="btn btn-primary btn-lg btn-block">{% t "Saqlash" %}</button>
     </form>
   </div>
+  <div class="panel stack" id="password">
+    <h2 class="h3">{% t "Saytga kirish paroli" %}</h2>
+    <p class="muted small">{% if customer.has_password %}{% t "Saytga telefon raqamingiz va parol bilan kirasiz" %}{% else %}{% t "Parol o'rnatsangiz, Telegram'siz ham telefon raqam va parol bilan kira olasiz" %}{% endif %}</p>
+    {% if pw_saved %}<div class="alert is-ok">{% t "Parol saqlandi" %}</div>{% endif %}
+    {% if pw_error %}<div class="alert is-error">{{ pw_error }}</div>{% endif %}
+    <form method="post" action="/profile/password/" class="stack">{% csrf_token %}
+      <input type="text" name="username" value="{{ customer.phone|default:'' }}" autocomplete="username" hidden>
+      {% if customer.has_password %}<label class="field">{% t "Joriy parol" %}<input class="input" name="current" type="password" autocomplete="current-password" required></label>{% endif %}
+      <label class="field">{% t "Yangi parol" %}<input class="input" name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <label class="field">{% t "Parolni takrorlang" %}<input class="input" name="password2" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button class="btn btn-ghost btn-block">{% if customer.has_password %}{% t "Parolni o'zgartirish" %}{% else %}{% t "Parol o'rnatish" %}{% endif %}</button>
+    </form>
+    {% if not customer.telegram_id %}<p class="muted small tg-hide">{% t "Telegram'ingiz bo'lsa, uni ulang: buyurtma holati haqidagi xabarlar botga keladi" %} <a class="link" href="/login/?next=/profile/">{% t "Telegram'ni ulash" %}</a></p>{% endif %}
+  </div>
   <nav class="menu-list">
     <a href="/orders/">{% include "partials/icon.html" with i="box" %}{% t "Buyurtmalarim" %}</a>
     <a href="/dealers/">{% include "partials/icon.html" with i="leaf" %}{% t "Dillerlar" %}</a>

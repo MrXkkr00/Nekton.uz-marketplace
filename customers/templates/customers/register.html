@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{% t "Ro'yxatdan o'tish" %} — Nekton.uz{% endblock %}
+{% block content %}
+<div class="panel narrow-sm" style="padding:32px 24px">
+  <h1 class="h2 center">{% t "Ro'yxatdan o'tish" %}</h1>
+  <p class="muted center" style="margin:10px auto 20px;max-width:40ch">{% t "Telegram bo'lmasa ham telefon raqam va parol bilan akkaunt oching" %}</p>
+  {% if error %}<div class="alert is-error">{{ error }}</div>{% endif %}
+  <form method="post" class="stack">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <label class="field">{% t "Ism familiya" %}<input class="input" name="full_name" value="{{ data.full_name }}" maxlength="150" autocomplete="name" required></label>
+    <label class="field">{% t "Telefon raqam" %}<input class="input" name="phone" type="tel" value="{{ data.phone }}" placeholder="+998 90 123 45 67" inputmode="tel" autocomplete="username" required></label>
+    <label class="field">{% t "Parol" %}<input class="input" name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+    <label class="field">{% t "Parolni takrorlang" %}<input class="input" name="password2" type="password" minlength="6" autocomplete="new-password" required></label>
+    <button class="btn btn-primary btn-lg btn-block">{% t "Ro'yxatdan o'tish" %}</button>
+  </form>
+  <p class="muted center" style="margin-top:18px">{% t "Akkauntingiz bormi?" %} <a class="link" href="/login/?next={{ next|urlencode }}">{% t "Kirish" %}</a></p>
+</div>
+{% endblock %}

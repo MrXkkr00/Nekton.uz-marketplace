@@ -18,8 +18,8 @@ def _customer_for_guest(phone: str, name: str) -> Customer | None:
     existing = Customer.objects.filter(phone=phone).first()
     if existing is None:
         return Customer.objects.create(phone=phone, full_name=name)
-    # A Telegram customer's order list must only show orders they placed themselves.
-    return existing if existing.telegram_id is None else None
+    # A Telegram or password account's order list must only show orders they placed themselves.
+    return existing if existing.telegram_id is None and not existing.password else None
 
 
 def place_order(*, cart: Cart, customer: Customer | None, data: dict, source: str) -> Order:

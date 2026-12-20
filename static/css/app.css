@@ -479,3 +479,7 @@ svg.jar { width: 75%; height: auto; }
 .prose { line-height: 1.7; max-width: 68ch; }
 .prose p + p { margin-top: 12px; }
 .hero-item img, .cat-tile .mini img, .cat-list .mini img { width: 100%; height: auto; border-radius: 10px; }
+
+/* login: "or" divider between Telegram and phone/password */
+.auth-or { display: flex; align-items: center; gap: 12px; margin: 28px 0 20px; color: var(--mute); font-size: 14px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }

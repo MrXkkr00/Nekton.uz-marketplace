@@ -263,3 +263,52 @@ EN: dict[str, str] = {
     "Qabul qiluvchi": "Recipient",
     "Yetkazib berish": "Delivery",
 }
+
+_AUTH = {
+    # phone + password accounts
+    "yoki": ("или", "or"),
+    "Telefon va parol bilan kirish": ("Вход по телефону и паролю", "Sign in with phone and password"),
+    "Parol": ("Пароль", "Password"),
+    "Akkauntingiz yo'qmi?": ("Нет аккаунта?", "No account yet?"),
+    "Ro'yxatdan o'ting": ("Зарегистрируйтесь", "Sign up"),
+    "Ro'yxatdan o'tish": ("Регистрация", "Sign up"),
+    "Akkauntingiz bormi?": ("Уже есть аккаунт?", "Already have an account?"),
+    "Telegram bo'lmasa ham telefon raqam va parol bilan akkaunt oching":
+        ("Создайте аккаунт по номеру телефона и паролю, даже без Telegram",
+         "Create an account with your phone number and a password, no Telegram needed"),
+    "Parolni takrorlang": ("Повторите пароль", "Repeat password"),
+    "Saytga kirish paroli": ("Пароль для входа на сайт", "Site password"),
+    "Saytga telefon raqamingiz va parol bilan kirasiz": ("Вы входите на сайт по номеру телефона и паролю",
+                                                          "You sign in with your phone number and password"),
+    "Parol o'rnatsangiz, Telegram'siz ham telefon raqam va parol bilan kira olasiz":
+        ("Установите пароль, чтобы входить по номеру телефона и паролю без Telegram",
+         "Set a password to sign in with your phone number without Telegram"),
+    "Parol saqlandi": ("Пароль сохранён", "Password saved"),
+    "Joriy parol": ("Текущий пароль", "Current password"),
+    "Yangi parol": ("Новый пароль", "New password"),
+    "Parolni o'zgartirish": ("Изменить пароль", "Change password"),
+    "Parol o'rnatish": ("Установить пароль", "Set password"),
+    "Telegram'ingiz bo'lsa, uni ulang: buyurtma holati haqidagi xabarlar botga keladi":
+        ("Если у вас есть Telegram, подключите его: уведомления о заказах будут приходить в бот",
+         "If you use Telegram, link it to get order updates from our bot"),
+    "Telegram'ni ulash": ("Подключить Telegram", "Link Telegram"),
+    # errors
+    "Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring": ("Слишком много попыток. Попробуйте через 15 минут",
+                                                                    "Too many attempts. Try again in 15 minutes"),
+    "Telefon raqami yoki parol noto'g'ri": ("Неверный номер телефона или пароль", "Wrong phone number or password"),
+    "Parol kamida 6 ta belgidan iborat bo'lsin": ("Пароль должен быть не короче 6 символов",
+                                                  "The password must be at least 6 characters"),
+    "Parollar bir xil emas": ("Пароли не совпадают", "Passwords do not match"),
+    "Ismingizni kiriting": ("Введите имя", "Enter your name"),
+    "Bu raqam bilan akkaunt bor. Parol bilan kiring": ("Аккаунт с этим номером уже есть. Войдите по паролю",
+                                                       "An account with this number exists. Sign in with your password"),
+    "Bu raqam Telegram akkauntiga bog'langan. Telegram orqali kiring va profilda parol o'rnating":
+        ("Этот номер привязан к Telegram-аккаунту. Войдите через Telegram и установите пароль в профиле",
+         "This number belongs to a Telegram account. Sign in with Telegram and set a password in your profile"),
+    "Joriy parol noto'g'ri": ("Неверный текущий пароль", "Wrong current password"),
+    "Avval telefon raqamingizni kiriting: u saytga kirish uchun login bo'ladi":
+        ("Сначала укажите номер телефона: он будет логином для входа на сайт",
+         "Add your phone number first: it is your login for the site"),
+}
+RU.update({k: v[0] for k, v in _AUTH.items()})
+EN.update({k: v[1] for k, v in _AUTH.items()})

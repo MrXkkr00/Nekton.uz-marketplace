@@ -13,8 +13,8 @@ class CustomerAdmin(ModelAdmin):
     list_display = ["full_name", "phone", "username", "created_at", "order_count", "order_sum", "bot_started", "bot_blocked"]
     search_fields = ["full_name", "phone", "username"]
     list_filter = ["language", "bot_started", "bot_blocked"]
-    readonly_fields = ["telegram_id", "created_at", "orders_list", "bot_started", "bot_blocked"]
-    fields = ["full_name", "phone", "username", "telegram_id", "language", "bot_started", "bot_blocked", "created_at", "orders_list"]
+    readonly_fields = ["telegram_id", "has_password_display", "created_at", "orders_list", "bot_started", "bot_blocked"]
+    fields = ["full_name", "phone", "username", "telegram_id", "has_password_display", "language", "bot_started", "bot_blocked", "created_at", "orders_list"]
     actions = ["export_customers_xlsx"]
 
     def get_queryset(self, request):
@@ -27,6 +27,10 @@ class CustomerAdmin(ModelAdmin):
     @admin.display(description="Jami ($)", ordering="_sum")
     def order_sum(self, obj):
         return obj._sum or 0
+
+    @admin.display(description="Saytga parol bilan kiradi", boolean=True)
+    def has_password_display(self, obj):
+        return obj.has_password
 
     @admin.display(description="Buyurtmalari")
     def orders_list(self, obj):
