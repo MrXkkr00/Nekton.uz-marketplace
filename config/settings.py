@@ -153,17 +153,100 @@ if LOG_FILE:
                                    "maxBytes": 2_000_000, "backupCount": 3, "encoding": "utf-8"}
     LOGGING["root"]["handlers"] = ["file"]
 
+from django.urls import reverse_lazy  # noqa: E402
+
+
+def _staff(request):
+    return request.user.is_staff
+
+
+def _superuser(request):
+    return request.user.is_superuser
+
+
 UNFOLD = {
     "SITE_TITLE": "Nekton.uz admin",
     "SITE_HEADER": "Nekton.uz",
-    "SITE_SYMBOL": "storefront",
+    "SITE_SUBHEADER": "Boshqaruv paneli",
+    "SITE_SYMBOL": "pets",
     "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
+    "BORDER_RADIUS": "8px",
+    "DASHBOARD_CALLBACK": "core.admin_ui.dashboard_callback",
+    # Brand teal (#0E4D64) as the primary colour instead of Unfold's default purple.
+    "COLORS": {
+        "primary": {
+            "50": "#ecf8fb", "100": "#cfeef5", "200": "#a3dfec", "300": "#67c7dc", "400": "#2ea7c3",
+            "500": "#178aa7", "600": "#126f88", "700": "#0e5a70", "800": "#0e4d64", "900": "#0c3f52",
+            "950": "#062836",
+        },
+    },
     "SITE_DROPDOWN": [
         {"icon": "download", "title": "Mahsulotlar Excel (uz)", "link": "/admin/export/uz/"},
         {"icon": "download", "title": "Mahsulotlar Excel (ru)", "link": "/admin/export/ru/"},
         {"icon": "download", "title": "Mahsulotlar Excel (en)", "link": "/admin/export/en/"},
-        {"icon": "bar_chart", "title": "Statistika", "link": "/admin/stats/"},
-        {"icon": "campaign", "title": "Reklama yuborish", "link": "/admin/tgbot/broadcast/"},
         {"icon": "open_in_new", "title": "Saytni ochish", "link": "/"},
     ],
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": "Asosiy",
+                "items": [
+                    {"title": "Bosh panel", "icon": "dashboard", "link": reverse_lazy("admin:index"), "permission": _staff},
+                    {"title": "Statistika", "icon": "monitoring", "link": reverse_lazy("admin_stats"), "permission": _staff},
+                ],
+            },
+            {
+                "title": "Savdo",
+                "separator": True,
+                "items": [
+                    {"title": "Buyurtmalar", "icon": "shopping_cart", "link": reverse_lazy("admin:orders_order_changelist"),
+                     "badge": "core.admin_ui.new_orders_badge", "permission": _staff},
+                    {"title": "Promokodlar", "icon": "sell", "link": reverse_lazy("admin:orders_promocode_changelist"),
+                     "permission": _staff},
+                ],
+            },
+            {
+                "title": "Katalog",
+                "separator": True,
+                "items": [
+                    {"title": "Mahsulotlar", "icon": "inventory_2", "link": reverse_lazy("admin:catalog_product_changelist"),
+                     "permission": _staff},
+                    {"title": "Guruhlar", "icon": "category", "link": reverse_lazy("admin:catalog_category_changelist"),
+                     "permission": _staff},
+                ],
+            },
+            {
+                "title": "Mijozlar",
+                "separator": True,
+                "items": [
+                    {"title": "Mijozlar", "icon": "group", "link": reverse_lazy("admin:customers_customer_changelist"),
+                     "permission": _staff},
+                ],
+            },
+            {
+                "title": "Telegram bot",
+                "separator": True,
+                "items": [
+                    {"title": "Reklama xabarlari", "icon": "campaign", "link": reverse_lazy("admin:tgbot_broadcast_changelist"),
+                     "permission": _staff},
+                ],
+            },
+            {
+                "title": "Sozlamalar",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {"title": "Sayt sozlamalari", "icon": "tune", "link": reverse_lazy("admin:pages_sitesettings_changelist"),
+                     "permission": _staff},
+                    {"title": "Adminlar", "icon": "admin_panel_settings", "link": reverse_lazy("admin:auth_user_changelist"),
+                     "permission": _superuser},
+                    {"title": "Huquq guruhlari", "icon": "shield_person", "link": reverse_lazy("admin:auth_group_changelist"),
+                     "permission": _superuser},
+                ],
+            },
+        ],
+    },
 }

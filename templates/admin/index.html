@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n unfold %}
+{% block breadcrumbs %}{% endblock %}
+{% block title %}Bosh panel | {{ site_title }}{% endblock %}
+{% block content %}
+<div class="flex flex-col gap-8">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+    {% for k in kpis %}
+      {% component "unfold/components/card.html" with href=k.href %}
+        <div class="flex flex-row items-center gap-4">
+          <span class="material-symbols-outlined flex items-center justify-center rounded-full bg-primary-600 text-white" style="width:44px;height:44px;flex:none">{{ k.icon }}</span>
+          <div class="flex flex-col">
+            <span class="text-subtle text-sm">{{ k.title }}</span>
+            <span class="font-semibold text-2xl text-important">{{ k.value }}</span>
+            <span class="text-subtle text-xs mt-1">{{ k.sub }}</span>
+          </div>
+        </div>
+      {% endcomponent %}
+    {% endfor %}
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+      {% component "unfold/components/card.html" with title="So'nggi buyurtmalar" title_icon="receipt_long" %}
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-subtle">
+              <th class="py-2 pr-3 font-semibold">№</th><th class="py-2 pr-3 font-semibold">Sana</th>
+              <th class="py-2 pr-3 font-semibold">Mijoz</th><th class="py-2 pr-3 font-semibold">Jami</th>
+              <th class="py-2 font-semibold">Holat</th></tr></thead>
+            <tbody>
+            {% for o in latest_orders %}
+              <tr class="border-t border-base-200 dark:border-base-800">
+                <td class="py-2 pr-3"><a class="text-primary-600 font-semibold" href="{% url 'admin:orders_order_change' o.pk %}">{{ o.number }}</a></td>
+                <td class="py-2 pr-3 whitespace-nowrap">{{ o.created_at|date:"d.m.Y H:i" }}</td>
+                <td class="py-2 pr-3">{{ o.full_name }}<div class="text-subtle text-xs">{{ o.phone }}</div></td>
+                <td class="py-2 pr-3 whitespace-nowrap font-semibold">{{ o.total_usd }} $</td>
+                <td class="py-2">{% include "admin/orders/_status_label.html" with status=o.status label=o.get_status_display %}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="py-6 text-center text-subtle">Hali buyurtma yo'q</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endcomponent %}
+    </div>
+    <div>
+      {% component "unfold/components/card.html" with title="Tezkor amallar" title_icon="bolt" %}
+        <div class="flex flex-col gap-2">
+          {% for icon, title, url in quick_links %}
+            <a href="{{ url }}" {% if url == "/" %}target="_blank"{% endif %} class="flex flex-row items-center gap-3 rounded-default px-3 py-2 border border-base-200 dark:border-base-800 hover:bg-base-50 dark:hover:bg-base-800">
+              <span class="material-symbols-outlined text-primary-600">{{ icon }}</span><span class="text-important">{{ title }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endcomponent %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -56,5 +56,5 @@ def test_product_list_query_count(admin_client, product_factory, category_factor
     cats = [category_factory(f"C{i}") for i in range(3)]
     for i in range(10):
         product_factory(name=f"P{i}", variants=[("30g", "7"), ("500g", "19")], categories=cats)
-    with django_assert_max_num_queries(8):
+    with django_assert_max_num_queries(9):  # +1: sidebar "new orders" badge
         admin_client.get(reverse("admin:catalog_product_changelist"))
