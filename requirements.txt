@@ -1,4 +1,4 @@
-# Production (cPanel). Django 5.2 LTS: Python 3.10+, PostgreSQL 14+ / MySQL 8 / MariaDB 10.5+
+# Production (cPanel). Django 5.2 LTS: Python 3.10+, PostgreSQL 13+ / MySQL 8 / MariaDB 10.5+
 Django>=5.2,<5.3
 psycopg[binary]>=3.2
 PyMySQL>=1.1

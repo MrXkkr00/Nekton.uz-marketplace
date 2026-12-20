@@ -90,6 +90,11 @@ DATABASES = {
 }
 if DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
     DATABASES["default"].setdefault("OPTIONS", {}).update({"charset": "utf8mb4", "init_command": "SET sql_mode='STRICT_TRANS_TABLES'"})
+elif DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql":
+    # ahost cPanel runs PostgreSQL 13; Django 5.2 officially needs 14+ but works on 13.
+    from django.db.backends.postgresql.features import DatabaseFeatures
+
+    DatabaseFeatures.minimum_database_version = (13,)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
