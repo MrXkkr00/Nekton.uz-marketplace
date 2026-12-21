@@ -7,3 +7,5 @@ os.environ.setdefault("DEBUG", "1")  # dev-style settings (no SSL redirect); pyt
 from .settings import *  # noqa: E402,F401,F403
 
 CATALOG_SEED_ON_MIGRATE = False
+
+STORAGES = {**STORAGES, "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}}  # noqa: F405
