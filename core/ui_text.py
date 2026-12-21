@@ -312,3 +312,6 @@ _AUTH = {
 }
 RU.update({k: v[0] for k, v in _AUTH.items()})
 EN.update({k: v[1] for k, v in _AUTH.items()})
+
+RU["Kunduzgi yoki tungi rejim"] = "Дневной или ночной режим"
+EN["Kunduzgi yoki tungi rejim"] = "Day or night mode"

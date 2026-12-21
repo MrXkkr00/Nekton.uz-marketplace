@@ -15,6 +15,7 @@
       <input id="q" name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="{% t "Mahsulot qidirish..." %}" autocomplete="off" enterkeyhint="search">
       <button type="submit" aria-label="{% t "Qidirish" %}">{% include "partials/icon.html" with i="search" cls="ic-sm" %}</button>
     </form>
+    <button type="button" class="theme-btn tg-hide" data-theme-toggle aria-label="{% t "Kunduzgi yoki tungi rejim" %}" title="{% t "Kunduzgi yoki tungi rejim" %}">{% include "partials/icon.html" with i="moon" cls="i-moon" %}{% include "partials/icon.html" with i="sun" cls="i-sun" %}</button>
     <form action="{% url 'set_language' %}" method="post" class="lang" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">

@@ -45,3 +45,11 @@ def test_product_page_has_buy_box_and_related(client, catalog, product_factory):
 def test_cart_badge_reloads_on_change(client, db):
     html = client.get("/").content.decode()
     assert 'hx-trigger="cartChanged from:body"' in html and "js-cart-count" in html
+
+
+def test_day_night_theme(client, db):
+    html = client.get("/").content.decode()
+    assert 'data-theme-toggle' in html and 'localStorage.getItem("nk-theme")' in html
+    from pathlib import Path
+    css = (Path(__file__).resolve().parent.parent / "static/css/app.css").read_text()
+    assert "html[data-theme=dark]" in css and "color-scheme: dark" in css

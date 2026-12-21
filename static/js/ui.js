@@ -46,3 +46,25 @@
     });
   });
 })();
+
+// Day / night switch. The choice is saved; until then the site follows the device setting.
+(function () {
+  var root = document.documentElement;
+  var media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === "dark" ? "#0D1712" : "#FFFFFF";
+  }
+  function saved() { try { return localStorage.getItem("nk-theme"); } catch (e) { return null; } }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-theme-toggle]");
+    if (!btn) return;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem("nk-theme", next); } catch (err) {}
+    apply(next);
+  });
+  if (media && media.addEventListener) {
+    media.addEventListener("change", function (e) { if (!saved() && !root.classList.contains("tg")) apply(e.matches ? "dark" : "light"); });
+  }
+})();

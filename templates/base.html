@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}Nekton.uz — {% t "Qush vitaminlari" %}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Nekton — {% t "Qush vitaminlari" %}{% endblock %}">
-  <meta name="theme-color" content="#FFC93C">
+  <meta name="theme-color" content="#FFFFFF">
+  <script>
+    /* Day/night before first paint: saved choice, else the device setting. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("nk-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0D1712" : "#FFFFFF";
+    })();
+  </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="{% static 'icons/icon-192.png' %}">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">

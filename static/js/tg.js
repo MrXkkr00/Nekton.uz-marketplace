@@ -6,6 +6,11 @@
     return;
   }
   document.documentElement.classList.add("tg");
+  // Follow the Telegram app's own day/night theme.
+  document.documentElement.setAttribute("data-theme", tg.colorScheme === "dark" ? "dark" : "light");
+  tg.onEvent("themeChanged", function () {
+    document.documentElement.setAttribute("data-theme", tg.colorScheme === "dark" ? "dark" : "light");
+  });
   tg.ready();
   tg.expand();
 
